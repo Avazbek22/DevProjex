@@ -377,7 +377,7 @@ public sealed class StoreListingImportFolderIntegrationTests
     public void ImportFolder_FeatureSummaryAdvertisesBothGitAwareFilteringModes()
     {
         var document = StoreListingCsvDocument.Load(StoreListingPaths.GetImportCsvPath(RepoRoot.Value));
-        var feature = document.RowsByField["Feature11"];
+        var feature = document.RowsByField["Feature13"];
         var expectedValues = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["en-us"] = "Smart Ignore, .gitignore, and Git-tracked mode",
