@@ -156,7 +156,7 @@ public sealed class StoreListingImportFolderIntegrationTests
         var storeListingRoot = StoreListingPaths.GetStoreListingRoot(RepoRoot.Value);
         var import = StoreListingCsvDocument.Load(StoreListingPaths.GetImportCsvPath(RepoRoot.Value));
         var localeColumns = StoreListingPaths.GetLocaleColumns(import.Headers);
-        foreach (var fileName in new[] { "text-only-import.csv", "listingData-9NDQ3NQ5M354.csv" })
+        foreach (var fileName in new[] { "ImportTextOnly.csv", "listingData-9NDQ3NQ5M354.csv" })
         {
             var document = StoreListingCsvDocument.Load(Path.Combine(storeListingRoot, fileName));
             for (var slot = 1; slot <= 10; slot++)
