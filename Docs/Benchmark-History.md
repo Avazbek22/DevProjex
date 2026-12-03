@@ -1,5 +1,11 @@
 # Benchmark history: from 5.1 to 5.2
 
+> **This page is the history of DevProjex 5.2, measured in September 2026.** It describes the product as it
+> was on each of those days, with the weak spots that later work removed. The current release is measured on
+> the [benchmark results](Benchmarks/README.md) page: on 18 tasks the agent used 40.9% and 28.8% fewer context
+> tokens with DevProjex than with Repomix. That includes the tasks that ask where to add a feature, where it
+> used 39% fewer tokens over two runs.
+
 How the DevProjex MCP server was measured against Repomix during September 2026, what the
 agents and the blind judge said, and what changed in the product because of it. Every
 section names the date, the DevProjex commit under test and the Repomix version. In every
@@ -9,7 +15,7 @@ the session logs; the servers were anonymous to the agents (`server_a`, `server_
 the judge (`Answer A`, `Answer B`).
 
 The same history, one file per key day with what was kept and what was rolled back, and the
-November 5.2.2 series that came after it, is in [Benchmarks/](Benchmarks/README.md).
+November series that came after it, is in the [engineering log](Benchmarks/engineering-log/README.md).
 
 ## The short version
 

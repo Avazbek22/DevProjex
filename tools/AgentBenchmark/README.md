@@ -1,8 +1,9 @@
 # Agent benchmark
 
 Blind sessions of a coding agent that can reach a repository only through one MCP server, scored
-against a key written for each task. This is the stand behind the November entries of
-[Docs/Benchmarks](../../Docs/Benchmarks/README.md): with it, any series in that log can be run
+against a key written for each task. This is the stand behind the published
+[benchmark results](../../Docs/Benchmarks/README.md) and the November entries of the
+[engineering log](../../Docs/Benchmarks/engineering-log/README.md): with it, any of those series can be run
 again from a checkout, against any DevProjex commit and a pinned Repomix version.
 
 The September stand lived in a temporary folder and was lost to a cleanup; this one keeps the
@@ -23,6 +24,7 @@ outside it.
 | `keyscore.py` | Key metrics: required files and tests, known-wrong files, invented paths, calls, context, cost |
 | `judge.py` | Blind pairwise judge (v3), both orders |
 | `report.py` | Markdown report of a series |
+| `publish.py` | Data, tables and charts of the published results page, from recorded sessions |
 | `benchlib.py`, `session.mjs` | Shared code; no network, no model |
 | `codex.mjs` | Codex configuration, execution and stream normalization |
 | `transcripts.py`, `attribution.py` | Client-neutral recorded calls and evidence for required paths |
@@ -129,6 +131,29 @@ Commands run from `tools/AgentBenchmark`.
    ```
    python report.py --tasks-file tasks/fourteen.json --arms server_k=v5.2.2,server_l=Repomix > report.md
    ```
+
+## Published results
+
+The runs shown in [Docs/Benchmarks](../../Docs/Benchmarks/README.md) are listed in
+`Docs/Benchmarks/data/runs.json`: the arms of each run, the build every arm must have run, and
+its judge files. `publish.py` turns them into the data and the page:
+
+```
+python publish.py export --work DIR
+python publish.py render
+python publish.py render --check
+```
+
+- `export` scores the recorded sessions of those runs against the keys and writes
+  `sessions.csv` and `judge.csv` next to `runs.json`. It needs the work folder and makes no
+  model call. An arm that ran another build than `runs.json` names is an error.
+- `render` fills the generated tables of `README.md` and `Tasks.md` and draws the charts. It
+  needs only the repository.
+- `render --check` writes nothing and fails when a page or a chart differs from the data. The
+  tests run it, so a table edited by hand does not pass CI.
+
+A generated table sits between `<!-- generated:name -->` and `<!-- /generated:name -->`. Text
+outside those markers is written by hand.
 
 ## Cost
 
@@ -368,5 +393,6 @@ python -m unittest discover -s tools/AgentBenchmark/tests
 ```
 
 They cover the session summary, arm rules, MCP configs, corpus checks, key metrics on a trimmed
-real session, judge bookkeeping and validation of both task files. CI runs them in the
+real session, judge bookkeeping, validation of both task files, and the published pages against
+their data. CI runs them in the
 *Ranking Evaluator Tests* job.

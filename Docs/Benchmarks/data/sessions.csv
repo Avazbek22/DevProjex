@@ -1,0 +1,127 @@
+run,task,repo,kind,side,tool_calls,tool_errors,context_tokens,first_request_tokens,tool_output_chars,cost_usd,seconds,turn_limit,files_found,files_required,tests_found,tests_required,known_wrong,invented_paths
+run-1,T1,httpx,bug localization,devprojex,15,0,340356,14812,58694,0.1262,44.260,0,1,1,2,2,0,0
+run-1,T2,httpx,change impact,devprojex,22,0,551188,14778,70335,0.1377,52.485,0,7,7,1,1,0,0
+run-1,T3,httpx,feature orientation,devprojex,27,0,826917,14815,73215,0.1725,68.609,0,2,4,1,1,0,0
+run-1,T4,hono,bug localization,devprojex,19,0,714350,14776,103013,0.1963,71.917,0,3,3,2,3,1,0
+run-1,T5,hono,change impact,devprojex,33,1,1184516,14798,89104,0.2369,86.858,0,2,3,6,10,0,0
+run-1,T6,hono,feature orientation,devprojex,9,0,210634,14792,34462,0.0618,31.767,0,2,2,0,0,0,3
+run-1,T7,serilog,bug localization,devprojex,17,0,518536,14822,70402,0.1444,59.648,0,4,4,3,3,1,0
+run-1,T8,serilog,change impact,devprojex,23,0,794028,14804,102548,0.1914,68.697,0,10,10,3,3,2,0
+run-1,G1,gin,bug localization,devprojex,15,0,322447,14833,46834,0.1069,48.154,0,3,3,1,2,0,0
+run-1,J1,gson,dependency impact,devprojex,22,0,760667,14852,79209,0.1820,69.407,0,4,5,3,3,0,0
+run-1,R1,axum,change impact,devprojex,13,0,364866,14849,96631,0.1406,47.798,0,4,4,0,0,0,0
+run-1,N1,httpx-changes,uncommitted change review,devprojex,11,0,203190,14796,39891,0.0838,38.254,0,3,3,1,1,7,0
+run-1,N2,hono,one-folder contract,devprojex,16,0,173521,14835,27817,0.0682,39.749,0,9,9,3,3,0,0
+run-1,D1,hono-commit,commit review,devprojex,11,0,228765,14790,46945,0.0876,40.323,0,2,8,4,7,0,0
+run-1,T1,httpx,bug localization,devprojex-5.2,10,0,284410,15774,47184,0.1155,44.175,0,1,1,2,2,0,0
+run-1,T2,httpx,change impact,devprojex-5.2,16,0,518294,15740,69197,0.1267,46.031,0,6,7,1,1,0,0
+run-1,T3,httpx,feature orientation,devprojex-5.2,32,0,1145333,15777,94703,0.2257,80.018,0,4,4,1,1,0,0
+run-1,T4,hono,bug localization,devprojex-5.2,28,0,1163095,15738,94326,0.2710,109.856,0,3,3,2,3,0,0
+run-1,T5,hono,change impact,devprojex-5.2,20,0,897198,15760,103561,0.1998,60.641,0,2,3,4,10,0,0
+run-1,T6,hono,feature orientation,devprojex-5.2,15,0,418982,15754,54331,0.1098,49.779,0,2,2,0,0,0,1
+run-1,T7,serilog,bug localization,devprojex-5.2,16,0,481159,15784,52209,0.1300,61.930,0,3,4,2,3,1,0
+run-1,T8,serilog,change impact,devprojex-5.2,18,1,646702,15766,96805,0.1774,83.750,0,10,10,3,3,8,0
+run-1,G1,gin,bug localization,devprojex-5.2,17,0,543454,15795,65328,0.1466,56.538,0,3,3,2,2,1,0
+run-1,J1,gson,dependency impact,devprojex-5.2,12,0,329128,15814,78733,0.1305,56.978,0,4,5,3,3,0,0
+run-1,R1,axum,change impact,devprojex-5.2,15,0,520190,15811,77896,0.1417,53.056,0,4,4,0,0,0,0
+run-1,N1,httpx-changes,uncommitted change review,devprojex-5.2,19,3,449126,15758,81056,0.1440,61.310,0,3,3,0,1,4,0
+run-1,N2,hono,one-folder contract,devprojex-5.2,13,0,233149,15797,30064,0.0822,54.261,0,6,9,3,3,3,2
+run-1,D1,hono-commit,commit review,devprojex-5.2,15,0,420574,15752,50092,0.1236,62.928,0,2,8,6,7,0,1
+run-1,T1,httpx,bug localization,repomix,17,0,274534,11046,69446,0.1201,40.011,0,1,1,1,2,0,0
+run-1,T2,httpx,change impact,repomix,25,0,574105,11012,76153,0.1565,65.931,0,4,7,1,1,0,0
+run-1,T3,httpx,feature orientation,repomix,22,0,1008761,11049,136844,0.2325,68.157,0,3,4,1,1,0,0
+run-1,T4,hono,bug localization,repomix,19,0,895835,11010,124770,0.2323,64.814,0,2,3,2,3,0,0
+run-1,T5,hono,change impact,repomix,33,0,1265074,11032,136174,0.2814,92.774,0,2,3,2,10,0,0
+run-1,T6,hono,feature orientation,repomix,21,0,553398,11026,51266,0.1319,58.052,0,2,2,0,0,0,1
+run-1,T7,serilog,bug localization,repomix,17,0,596926,11056,93778,0.1699,62.254,0,4,4,2,3,0,0
+run-1,T8,serilog,change impact,repomix,24,0,1027959,11038,135437,0.2563,90.991,0,10,10,3,3,10,0
+run-1,G1,gin,bug localization,repomix,20,0,503996,11067,60527,0.1467,60.188,0,2,3,1,2,0,0
+run-1,J1,gson,dependency impact,repomix,27,0,922353,11086,107852,0.2258,85.944,0,4,5,3,3,0,0
+run-1,R1,axum,change impact,repomix,17,0,566240,11083,84387,0.1570,58.041,0,3,4,0,0,0,0
+run-1,N1,httpx-changes,uncommitted change review,repomix,27,0,912742,11030,100039,0.2181,77.389,0,3,3,0,1,3,0
+run-1,N2,hono,one-folder contract,repomix,30,0,989187,11069,69202,0.2100,87.368,0,7,9,3,3,1,0
+run-1,D1,hono-commit,commit review,repomix,22,0,816569,11024,89407,0.1917,67.161,0,5,8,3,7,0,0
+run-1,P1,rich,change impact,devprojex,9,0,205015,14801,49758,0.0925,42.043,0,3,4,1,1,0,0
+run-1,P2,rich,where to change,devprojex,16,0,422960,14798,50924,0.1017,45.060,0,2,2,1,1,0,0
+run-1,C1,fluentvalidation,change impact,devprojex,15,0,468417,14790,79516,0.1415,55.893,0,8,9,1,1,0,0
+run-1,C2,fluentvalidation,where to change,devprojex,18,0,439476,14818,39336,0.0993,46.822,0,3,3,0,0,0,1
+run-1,P1,rich,change impact,devprojex-5.2,8,0,197995,15763,40036,0.0776,31.652,0,4,4,1,1,0,0
+run-1,P2,rich,where to change,devprojex-5.2,22,1,654009,15760,65299,0.1470,66.484,0,2,2,1,1,0,0
+run-1,C1,fluentvalidation,change impact,devprojex-5.2,23,0,745075,15752,94912,0.1897,66.547,0,7,9,1,1,0,0
+run-1,C2,fluentvalidation,where to change,devprojex-5.2,24,0,657539,15780,48453,0.1368,59.017,0,3,3,0,0,0,0
+run-1,P1,rich,change impact,repomix,34,0,1080414,11035,84442,0.2481,103.849,0,3,4,1,1,0,0
+run-1,P2,rich,where to change,repomix,25,0,834848,11032,89397,0.1835,62.384,0,2,2,1,1,0,0
+run-1,C1,fluentvalidation,change impact,repomix,33,0,1208319,11024,118566,0.2755,95.730,0,8,9,1,1,0,0
+run-1,C2,fluentvalidation,where to change,repomix,21,0,749415,11052,93748,0.1789,58.692,0,2,3,0,0,0,0
+run-2,T1,httpx,bug localization,devprojex,10,0,173078,11307,19802,0.0762,40.441,0,1,1,2,2,0,0
+run-2,T2,httpx,change impact,devprojex,18,0,501226,11273,74432,0.1318,51.262,0,7,7,1,1,0,0
+run-2,T3,httpx,feature orientation,devprojex,29,0,803846,11310,71101,0.1708,73.525,0,2,4,0,1,0,0
+run-2,T4,hono,bug localization,devprojex,32,0,1325503,11271,108161,0.3036,131.085,0,3,3,2,3,0,0
+run-2,T5,hono,change impact,devprojex,21,0,492993,11293,50848,0.1194,57.679,0,1,3,2,10,0,0
+run-2,T6,hono,feature orientation,devprojex,16,0,267920,11287,37131,0.0798,41.339,0,2,2,0,0,0,4
+run-2,T7,serilog,bug localization,devprojex,16,0,405282,11317,64201,0.1210,50.263,0,4,4,3,3,1,0
+run-2,T8,serilog,change impact,devprojex,19,0,564030,11299,100744,0.1596,61.755,0,10,10,3,3,6,0
+run-2,G1,gin,bug localization,devprojex,17,0,464379,11328,56025,0.1341,59.681,0,3,3,2,2,0,0
+run-2,J1,gson,dependency impact,devprojex,21,0,709498,11347,90929,0.1828,71.318,0,4,5,3,3,0,0
+run-2,R1,axum,change impact,devprojex,14,0,450719,11344,80342,0.1368,50.979,0,4,4,0,0,0,0
+run-2,N1,httpx-changes,uncommitted change review,devprojex,15,1,280455,11291,47054,0.1059,56.019,0,3,3,1,1,4,0
+run-2,N2,hono,one-folder contract,devprojex,16,0,339787,11330,37207,0.0965,58.746,0,9,9,3,3,0,0
+run-2,D1,hono-commit,commit review,devprojex,15,0,247132,11285,46519,0.0968,54.911,0,8,8,7,7,0,0
+run-2,T1,httpx,bug localization,devprojex-5.2,8,0,211890,15784,46430,0.1008,34.939,0,1,1,2,2,0,0
+run-2,T2,httpx,change impact,devprojex-5.2,12,0,330003,15750,56545,0.1004,43.721,0,7,7,1,1,0,0
+run-2,T3,httpx,feature orientation,devprojex-5.2,23,1,734506,15787,73701,0.1622,73.228,0,4,4,1,1,0,0
+run-2,T4,hono,bug localization,devprojex-5.2,23,0,997174,15748,96037,0.2590,121.163,0,3,3,2,3,0,0
+run-2,T5,hono,change impact,devprojex-5.2,25,0,1327689,15770,123641,0.2731,82.220,0,2,3,4,10,0,0
+run-2,T6,hono,feature orientation,devprojex-5.2,14,0,414417,15764,60585,0.1099,48.348,0,2,2,0,0,0,0
+run-2,T7,serilog,bug localization,devprojex-5.2,18,0,625681,15794,79146,0.1564,58.290,0,4,4,3,3,1,0
+run-2,T8,serilog,change impact,devprojex-5.2,22,1,701044,15776,81587,0.1767,74.167,0,10,10,3,3,9,0
+run-2,G1,gin,bug localization,devprojex-5.2,20,1,610207,15805,48459,0.1506,69.501,0,3,3,1,2,0,0
+run-2,J1,gson,dependency impact,devprojex-5.2,13,0,407177,15824,73908,0.1298,58.230,0,5,5,3,3,3,0
+run-2,R1,axum,change impact,devprojex-5.2,16,0,549006,15821,68361,0.1480,64.196,0,4,4,0,0,0,0
+run-2,N1,httpx-changes,uncommitted change review,devprojex-5.2,21,0,424371,15768,75380,0.1414,68.367,0,3,3,0,1,4,0
+run-2,N2,hono,one-folder contract,devprojex-5.2,12,0,196497,15807,48610,0.0892,50.539,0,9,9,3,3,0,0
+run-2,D1,hono-commit,commit review,devprojex-5.2,18,0,400787,15762,70718,0.1354,67.692,0,2,8,4,7,0,1
+run-2,T1,httpx,bug localization,repomix,19,0,450718,11054,43095,0.1402,67.403,0,1,1,2,2,0,0
+run-2,T2,httpx,change impact,repomix,29,0,764243,11020,101894,0.2102,83.428,0,5,7,1,1,0,0
+run-2,T3,httpx,feature orientation,repomix,26,0,928745,11057,101043,0.2054,77.856,0,3,4,1,1,0,0
+run-2,T4,hono,bug localization,repomix,18,0,1095346,11018,162483,0.2742,66.631,0,2,3,3,3,0,0
+run-2,T5,hono,change impact,repomix,32,0,1003216,11040,153997,0.2637,77.779,0,3,3,3,10,0,0
+run-2,T6,hono,feature orientation,repomix,22,0,529070,11034,53879,0.1293,56.455,0,1,2,0,0,0,0
+run-2,T7,serilog,bug localization,repomix,15,0,467515,11064,75602,0.1417,58.663,0,3,4,3,3,0,0
+run-2,T8,serilog,change impact,repomix,17,0,635052,11046,149027,0.2005,64.169,0,10,10,3,3,5,0
+run-2,G1,gin,bug localization,repomix,11,0,394193,11075,80006,0.1395,49.875,0,2,3,2,2,0,0
+run-2,J1,gson,dependency impact,repomix,26,0,944157,11094,113679,0.2180,75.965,0,5,5,3,3,1,0
+run-2,R1,axum,change impact,repomix,21,0,962270,11091,117605,0.2280,72.676,0,3,4,0,0,0,0
+run-2,N1,httpx-changes,uncommitted change review,repomix,21,0,555822,11038,68492,0.1641,80.906,0,3,3,0,1,4,0
+run-2,N2,hono,one-folder contract,repomix,7,0,192581,11077,57897,0.0964,50.005,0,7,9,3,3,0,0
+run-2,D1,hono-commit,commit review,repomix,13,0,460356,11032,97975,0.1470,49.834,0,4,8,2,7,0,0
+run-2,T1,httpx,bug localization,builtin,13,0,399391,9774,85032,0.1321,46.983,0,1,1,1,2,0,0
+run-2,T2,httpx,change impact,builtin,21,0,464193,9740,39038,0.1184,63.531,0,7,7,1,1,0,0
+run-2,T3,httpx,feature orientation,builtin,42,1,1030131,9777,69454,0.1972,73.596,1,0,4,0,1,0,0
+run-2,T4,hono,bug localization,builtin,25,0,660176,9738,54927,0.1682,84.423,0,3,3,1,3,0,0
+run-2,T5,hono,change impact,builtin,23,0,825490,9760,122918,0.2060,59.459,0,3,3,10,10,0,0
+run-2,T6,hono,feature orientation,builtin,17,0,256853,9754,42736,0.0886,47.696,0,2,2,0,0,0,5
+run-2,T7,serilog,bug localization,builtin,16,0,330501,9784,39624,0.1049,55.639,0,4,4,3,3,1,0
+run-2,T8,serilog,change impact,builtin,30,0,805984,9766,85613,0.1890,75.998,0,10,10,3,3,5,0
+run-2,G1,gin,bug localization,builtin,18,0,783528,9795,123357,0.2130,57.374,0,2,3,1,2,1,0
+run-2,J1,gson,dependency impact,builtin,16,0,368573,9814,47696,0.1143,54.649,0,4,5,3,3,0,0
+run-2,R1,axum,change impact,builtin,24,2,708986,9811,86801,0.1881,75.181,0,4,4,0,0,0,0
+run-2,N1,httpx-changes,uncommitted change review,builtin,38,2,522758,9758,45519,0.1383,68.566,0,2,3,0,1,3,0
+run-2,N2,hono,one-folder contract,builtin,33,0,556048,9797,14148,0.1100,69.386,0,7,9,3,3,1,0
+run-2,D1,hono-commit,commit review,builtin,25,0,608764,9752,61172,0.1643,79.046,0,6,8,3,7,0,0
+run-2,P1,rich,change impact,devprojex,12,0,124560,11296,39651,0.0714,32.277,0,3,4,1,1,0,0
+run-2,P2,rich,where to change,devprojex,18,1,442364,11293,56556,0.1136,51.566,0,2,2,1,1,0,0
+run-2,C1,fluentvalidation,change impact,devprojex,28,0,957923,11285,121397,0.2224,71.978,0,9,9,1,1,0,0
+run-2,C2,fluentvalidation,where to change,devprojex,14,0,317818,11313,51939,0.0914,43.165,0,3,3,0,0,0,1
+run-2,P1,rich,change impact,devprojex-5.2,15,0,448616,15773,43747,0.1228,58.670,0,3,4,1,1,0,0
+run-2,P2,rich,where to change,devprojex-5.2,14,0,378813,15770,60366,0.1033,48.742,0,2,2,1,1,0,0
+run-2,C1,fluentvalidation,change impact,devprojex-5.2,20,0,611568,15762,85588,0.1627,66.991,0,9,9,1,1,0,0
+run-2,C2,fluentvalidation,where to change,devprojex-5.2,15,0,424044,15790,49677,0.1022,49.910,0,3,3,0,0,0,1
+run-2,P1,rich,change impact,repomix,25,0,462109,11043,64566,0.1554,72.210,0,4,4,1,1,0,0
+run-2,P2,rich,where to change,repomix,17,0,553242,11040,79569,0.1469,59.449,0,1,2,1,1,0,0
+run-2,C1,fluentvalidation,change impact,repomix,32,0,1124790,11032,134444,0.2786,102.645,0,6,9,0,1,0,0
+run-2,C2,fluentvalidation,where to change,repomix,23,0,933178,11060,95997,0.2011,65.052,0,3,3,0,0,0,1
+run-2,P1,rich,change impact,builtin,26,0,326197,9763,30035,0.0994,46.785,0,4,4,1,1,0,0
+run-2,P2,rich,where to change,builtin,21,0,413215,9760,43734,0.1050,50.381,0,2,2,1,1,0,0
+run-2,C1,fluentvalidation,change impact,builtin,40,0,1001796,9752,57615,0.1993,78.899,1,0,9,0,1,0,0
+run-2,C2,fluentvalidation,where to change,builtin,26,0,562943,9780,56446,0.1334,62.204,0,3,3,0,0,0,0

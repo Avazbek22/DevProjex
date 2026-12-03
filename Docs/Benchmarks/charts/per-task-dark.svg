@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" width="880" height="580" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13">
+<title>Context tokens per task with DevProjex and with Repomix</title>
+<desc>Context tokens of each of the 18 tasks with DevProjex and with Repomix. Run 1: fewer context tokens with DevProjex than with Repomix in 17 of 18 tasks. Run 2: fewer context tokens with DevProjex than with Repomix in 15 of 18 tasks.</desc>
+<circle cx="175" cy="14" r="5" fill="#4493f8"/>
+<text x="186" y="18.5" fill="#f0f6fc" text-anchor="start">DevProjex</text>
+<circle cx="275" cy="14" r="4.5" fill="#6e7681"/>
+<text x="286" y="18.5" fill="#f0f6fc" text-anchor="start">Repomix</text>
+<text x="0" y="86" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Everything a change touches</text>
+<text x="0" y="107.5" fill="#f0f6fc">T2<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<text x="0" y="125.5" fill="#f0f6fc">T5<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<text x="0" y="143.5" fill="#f0f6fc">T8<tspan fill="#9198a1" dx="6">serilog</tspan></text>
+<text x="0" y="161.5" fill="#f0f6fc">J1<tspan fill="#9198a1" dx="6">gson</tspan></text>
+<text x="0" y="179.5" fill="#f0f6fc">R1<tspan fill="#9198a1" dx="6">axum</tspan></text>
+<text x="0" y="197.5" fill="#f0f6fc">P1<tspan fill="#9198a1" dx="6">rich</tspan></text>
+<text x="0" y="215.5" fill="#f0f6fc">C1<tspan fill="#9198a1" dx="6">fluentvalidation</tspan></text>
+<text x="0" y="240" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Where to add a feature</text>
+<text x="0" y="261.5" fill="#f0f6fc">T3<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<text x="0" y="279.5" fill="#f0f6fc">T6<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<text x="0" y="297.5" fill="#f0f6fc">P2<tspan fill="#9198a1" dx="6">rich</tspan></text>
+<text x="0" y="315.5" fill="#f0f6fc">C2<tspan fill="#9198a1" dx="6">fluentvalidation</tspan></text>
+<text x="0" y="340" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Review of a change</text>
+<text x="0" y="361.5" fill="#f0f6fc">N1<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<text x="0" y="379.5" fill="#f0f6fc">D1<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<text x="0" y="404" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Cause of a bug</text>
+<text x="0" y="425.5" fill="#f0f6fc">T1<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<text x="0" y="443.5" fill="#f0f6fc">T4<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<text x="0" y="461.5" fill="#f0f6fc">T7<tspan fill="#9198a1" dx="6">serilog</tspan></text>
+<text x="0" y="479.5" fill="#f0f6fc">G1<tspan fill="#9198a1" dx="6">gin</tspan></text>
+<text x="0" y="504" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Contract of one folder</text>
+<text x="0" y="525.5" fill="#f0f6fc">N2<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<text x="170" y="50" fill="#f0f6fc" font-weight="600">Run 1<tspan fill="#9198a1" font-weight="400" dx="8" font-size="12">fewer tokens with DevProjex in 17 of 18 tasks</tspan></text>
+<path d="M170 68V534" stroke="#3d444d"/>
+<text x="170" y="550" fill="#9198a1" text-anchor="middle" font-size="12">0</text>
+<path d="M283.6 68V534" stroke="#21262d"/>
+<text x="283.6" y="550" fill="#9198a1" text-anchor="middle" font-size="12">0.5M</text>
+<path d="M397.1 68V534" stroke="#21262d"/>
+<text x="397.1" y="550" fill="#9198a1" text-anchor="middle" font-size="12">1.0M</text>
+<text x="329" y="570" fill="#9198a1" text-anchor="middle" font-size="12">context tokens of one session</text>
+<path d="M295.2 103H300.4" stroke="#3d444d" stroke-width="2"/>
+<circle cx="300.4" cy="103" r="4.5" fill="#6e7681"/>
+<circle cx="295.2" cy="103" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M439.1 121H457.4" stroke="#3d444d" stroke-width="2"/>
+<circle cx="457.4" cy="121" r="4.5" fill="#6e7681"/>
+<circle cx="439.1" cy="121" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M350.4 139H403.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="403.5" cy="139" r="4.5" fill="#6e7681"/>
+<circle cx="350.4" cy="139" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M342.8 157H379.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="379.5" cy="157" r="4.5" fill="#6e7681"/>
+<circle cx="342.8" cy="157" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M252.9 175H298.6" stroke="#3d444d" stroke-width="2"/>
+<circle cx="298.6" cy="175" r="4.5" fill="#6e7681"/>
+<circle cx="252.9" cy="175" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M216.6 193H415.4" stroke="#3d444d" stroke-width="2"/>
+<circle cx="415.4" cy="193" r="4.5" fill="#6e7681"/>
+<circle cx="216.6" cy="193" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M276.4 211H444.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="444.5" cy="211" r="4.5" fill="#6e7681"/>
+<circle cx="276.4" cy="211" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M357.8 257H399.1" stroke="#3d444d" stroke-width="2"/>
+<circle cx="399.1" cy="257" r="4.5" fill="#6e7681"/>
+<circle cx="357.8" cy="257" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M217.8 275H295.7" stroke="#3d444d" stroke-width="2"/>
+<circle cx="295.7" cy="275" r="4.5" fill="#6e7681"/>
+<circle cx="217.8" cy="275" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M266.1 293H359.6" stroke="#3d444d" stroke-width="2"/>
+<circle cx="359.6" cy="293" r="4.5" fill="#6e7681"/>
+<circle cx="266.1" cy="293" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M269.8 311H340.2" stroke="#3d444d" stroke-width="2"/>
+<circle cx="340.2" cy="311" r="4.5" fill="#6e7681"/>
+<circle cx="269.8" cy="311" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M216.2 357H377.3" stroke="#3d444d" stroke-width="2"/>
+<circle cx="377.3" cy="357" r="4.5" fill="#6e7681"/>
+<circle cx="216.2" cy="357" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M222 375H355.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="355.5" cy="375" r="4.5" fill="#6e7681"/>
+<circle cx="222" cy="375" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M247.3 421H232.4" stroke="#3d444d" stroke-width="2"/>
+<circle cx="232.4" cy="421" r="4.5" fill="#6e7681"/>
+<circle cx="247.3" cy="421" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M332.3 439H373.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="373.5" cy="439" r="4.5" fill="#6e7681"/>
+<circle cx="332.3" cy="439" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M287.8 457H305.6" stroke="#3d444d" stroke-width="2"/>
+<circle cx="305.6" cy="457" r="4.5" fill="#6e7681"/>
+<circle cx="287.8" cy="457" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M243.2 475H284.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="284.5" cy="475" r="4.5" fill="#6e7681"/>
+<circle cx="243.2" cy="475" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M209.4 521H394.7" stroke="#3d444d" stroke-width="2"/>
+<circle cx="394.7" cy="521" r="4.5" fill="#6e7681"/>
+<circle cx="209.4" cy="521" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<text x="530" y="50" fill="#f0f6fc" font-weight="600">Run 2<tspan fill="#9198a1" font-weight="400" dx="8" font-size="12">fewer tokens with DevProjex in 15 of 18 tasks</tspan></text>
+<path d="M530 68V534" stroke="#3d444d"/>
+<text x="530" y="550" fill="#9198a1" text-anchor="middle" font-size="12">0</text>
+<path d="M643.6 68V534" stroke="#21262d"/>
+<text x="643.6" y="550" fill="#9198a1" text-anchor="middle" font-size="12">0.5M</text>
+<path d="M757.1 68V534" stroke="#21262d"/>
+<text x="757.1" y="550" fill="#9198a1" text-anchor="middle" font-size="12">1.0M</text>
+<text x="689" y="570" fill="#9198a1" text-anchor="middle" font-size="12">context tokens of one session</text>
+<path d="M643.8 103H703.6" stroke="#3d444d" stroke-width="2"/>
+<circle cx="703.6" cy="103" r="4.5" fill="#6e7681"/>
+<circle cx="643.8" cy="103" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M642 121H757.9" stroke="#3d444d" stroke-width="2"/>
+<circle cx="757.9" cy="121" r="4.5" fill="#6e7681"/>
+<circle cx="642" cy="121" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M658.1 139H674.2" stroke="#3d444d" stroke-width="2"/>
+<circle cx="674.2" cy="139" r="4.5" fill="#6e7681"/>
+<circle cx="658.1" cy="139" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M691.2 157H744.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="744.5" cy="157" r="4.5" fill="#6e7681"/>
+<circle cx="691.2" cy="157" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M632.4 175H748.6" stroke="#3d444d" stroke-width="2"/>
+<circle cx="748.6" cy="175" r="4.5" fill="#6e7681"/>
+<circle cx="632.4" cy="175" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M558.3 193H635" stroke="#3d444d" stroke-width="2"/>
+<circle cx="635" cy="193" r="4.5" fill="#6e7681"/>
+<circle cx="558.3" cy="193" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M747.6 211H785.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="785.5" cy="211" r="4.5" fill="#6e7681"/>
+<circle cx="747.6" cy="211" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M712.6 257H741" stroke="#3d444d" stroke-width="2"/>
+<circle cx="741" cy="257" r="4.5" fill="#6e7681"/>
+<circle cx="712.6" cy="257" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M590.9 275H650.2" stroke="#3d444d" stroke-width="2"/>
+<circle cx="650.2" cy="275" r="4.5" fill="#6e7681"/>
+<circle cx="590.9" cy="275" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M630.5 293H655.7" stroke="#3d444d" stroke-width="2"/>
+<circle cx="655.7" cy="293" r="4.5" fill="#6e7681"/>
+<circle cx="630.5" cy="293" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M602.2 311H742" stroke="#3d444d" stroke-width="2"/>
+<circle cx="742" cy="311" r="4.5" fill="#6e7681"/>
+<circle cx="602.2" cy="311" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M593.7 357H656.3" stroke="#3d444d" stroke-width="2"/>
+<circle cx="656.3" cy="357" r="4.5" fill="#6e7681"/>
+<circle cx="593.7" cy="357" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M586.1 375H634.6" stroke="#3d444d" stroke-width="2"/>
+<circle cx="634.6" cy="375" r="4.5" fill="#6e7681"/>
+<circle cx="586.1" cy="375" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M569.3 421H632.4" stroke="#3d444d" stroke-width="2"/>
+<circle cx="632.4" cy="421" r="4.5" fill="#6e7681"/>
+<circle cx="569.3" cy="421" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M831.1 439H778.8" stroke="#3d444d" stroke-width="2"/>
+<circle cx="778.8" cy="439" r="4.5" fill="#6e7681"/>
+<circle cx="831.1" cy="439" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M622.1 457H636.2" stroke="#3d444d" stroke-width="2"/>
+<circle cx="636.2" cy="457" r="4.5" fill="#6e7681"/>
+<circle cx="622.1" cy="457" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M635.5 475H619.5" stroke="#3d444d" stroke-width="2"/>
+<circle cx="619.5" cy="475" r="4.5" fill="#6e7681"/>
+<circle cx="635.5" cy="475" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+<path d="M607.2 521H573.7" stroke="#3d444d" stroke-width="2"/>
+<circle cx="573.7" cy="521" r="4.5" fill="#6e7681"/>
+<circle cx="607.2" cy="521" r="5" fill="#4493f8" stroke="#0d1117" stroke-width="2"/>
+</svg>
