@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 158" width="880" height="158" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13">
 <title>DevProjex, Repomix and Claude Code’s own tools on 18 tasks</title>
-<desc>Run 2, 18 tasks. Context tokens: DevProjex 8.9M, Repomix 12.5M, Claude Code’s own tools 10.6M. Required files named, of 84: DevProjex 78, Repomix 66, Claude Code’s own tools 64. Tool calls: DevProjex 331, Repomix 374, Claude Code’s own tools 454.</desc>
+<desc>Run 2, 18 tasks. Context tokens: DevProjex 8.9M, Repomix 12.5M, Claude Code’s own tools 10.6M. Required files found, of 84: DevProjex 78, Repomix 66, Claude Code’s own tools 64. Tool calls: DevProjex 331, Repomix 374, Claude Code’s own tools 454.</desc>
 <text x="0" y="73.5" fill="#f0f6fc" text-anchor="start" font-weight="600">DevProjex</text>
 <text x="0" y="107.5" fill="#9198a1" text-anchor="start">Repomix</text>
 <text x="0" y="141.5" fill="#9198a1" text-anchor="start">Claude Code&#8217;s own tools</text>
@@ -13,7 +13,7 @@
 <path d="M196 128h132.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-132.5z" fill="#6e7681"/>
 <text x="340.5" y="141.5" fill="#9198a1" text-anchor="start">10.6M</text>
 <path d="M196 52V154" stroke="#3d444d"/>
-<text x="424" y="20" fill="#f0f6fc" text-anchor="start" font-weight="600">Required files named, of 84</text>
+<text x="424" y="20" fill="#f0f6fc" text-anchor="start" font-weight="600">Required files found, of 84</text>
 <text x="424" y="38" fill="#9198a1" text-anchor="start" font-size="12">higher is better</text>
 <path d="M424 60h144.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-144.6z" fill="#4493f8"/>
 <text x="580.6" y="73.5" fill="#f0f6fc" text-anchor="start" font-weight="600">78</text>

@@ -1,4 +1,4 @@
-"""Key metrics per arm: required files and tests named, known-wrong files, invented paths, calls, context, cost.
+"""Key metrics per arm: required files and tests found, known-wrong files, invented paths, calls, context, cost.
 
 Usage:
   python keyscore.py --tasks-file tasks/fourteen.json [--arms server_b,server_c] [--tasks T1,T2]

@@ -26,7 +26,7 @@
 <text x="0" y="443.5" fill="#f0f6fc">T4<tspan fill="#9198a1" dx="6">hono</tspan></text>
 <text x="0" y="461.5" fill="#f0f6fc">T7<tspan fill="#9198a1" dx="6">serilog</tspan></text>
 <text x="0" y="479.5" fill="#f0f6fc">G1<tspan fill="#9198a1" dx="6">gin</tspan></text>
-<text x="0" y="504" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Contract of one folder</text>
+<text x="0" y="504" fill="#9198a1" text-anchor="start" font-weight="600" font-size="12">Dependencies of one folder</text>
 <text x="0" y="525.5" fill="#f0f6fc">N2<tspan fill="#9198a1" dx="6">hono</tspan></text>
 <text x="170" y="50" fill="#f0f6fc" font-weight="600">Run 1<tspan fill="#9198a1" font-weight="400" dx="8" font-size="12">fewer tokens with DevProjex in 17 of 18 tasks</tspan></text>
 <path d="M170 68V534" stroke="#3d444d"/>

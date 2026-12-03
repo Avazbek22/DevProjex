@@ -146,7 +146,7 @@ python publish.py render --check
 
 - `export` scores the recorded sessions of those runs against the keys and writes
   `sessions.csv` and `judge.csv` next to `runs.json`. It needs the work folder and makes no
-  model call. An arm that ran another build than `runs.json` names is an error.
+  model call. An arm that ran a different build from the one in `runs.json` is an error.
 - `render` fills the generated tables of `README.md` and `Tasks.md` and draws the charts. It
   needs only the repository.
 - `render --check` writes nothing and fails when a page or a chart differs from the data. The

@@ -15,8 +15,8 @@ Related pages:
 
 - [Methodology.md](../Methodology.md): how a session is run, what each number means, and how to
   read the tables of this log.
-- [Benchmark-History.md](../../Benchmark-History.md): the September 2026 series told as a narrative,
-  with the agents' and the judge's words quoted verbatim.
+- [Benchmark-History.md](../../Benchmark-History.md): the September 2026 series told as a story,
+  with the exact words of the agents and the judge.
 - [Ranking.md](../../Ranking.md): the frozen ranking protocol and every result measured with it.
 - [Benchmarks.md](../../Benchmarks.md): scan and pipeline timings, measured without a model.
 - [tools/AgentBenchmark](../../../tools/AgentBenchmark/README.md): the stand that reproduces the
@@ -146,10 +146,10 @@ What was tried, what became of it, and the entry that holds the numbers.
     the first series run from `tools/AgentBenchmark`.
 12. **A second client** (10 November). The stand gained Codex CLI arms. On the same tasks Codex
     makes fewer than half of the calls Claude Haiku makes. Its first series placed v5.2.2 ahead
-    of the 5.2 release in named files and far ahead of Repomix in calls and context. Most
+    of the 5.2 release in files found and far ahead of Repomix in calls and context. Most
     required paths that an answer missed had been shown by the server.
 13. **A difference measured twice** (12 November). Batch reads that return structure removed
-    repeated requests and most tool errors. The first series also showed fewer named files; ten
+    repeated requests and most tool errors. The first series also showed fewer files found; ten
     new sessions per task, judged against thresholds set beforehand, did not.
 14. **The same build measured twice** (12 November). A lighter catalog and member lists were
     checked on recorded calls first, then in one series of three builds. Two thresholds were
@@ -160,7 +160,7 @@ What was tried, what became of it, and the entry that holds the numbers.
 16. **Publish what agents use** (12 to 14 November). Over 965 recorded sessions three tools and
     five filters were hardly ever called, so the reduced tool set became the default and the
     first request of a session lost 3,505 tokens. Four sides with Claude followed: `1f90ac4b`
-    named the most required files and used the fewest context tokens, 28.8% fewer than
+    found the most required files and used the fewest context tokens, 28.8% fewer than
     Repomix and 9.4% fewer than the 5.2 release, short of the bar of 50% and 25% set for the
     run. The client's own file tools needed more calls and left two tasks unanswered.
 17. **A runtime measured before a decision** (14 November). The same code on .NET 10 and
@@ -184,7 +184,7 @@ What was tried, what became of it, and the entry that holds the numbers.
 5. **Check the measuring tools first.** Keys, judge rules and scoring scripts were wrong several
    times (2026-09-29, 2026-11-08). Every surprising result in this log was checked against the
    code before a decision was taken.
-6. **Repeat a surprising difference before acting on it.** On 2026-11-12 one build named 139 of
+6. **Repeat a surprising difference before acting on it.** On 2026-11-12 one build found 139 of
    150 required files against 147 over five sessions per task. Ten new sessions per task, with
    thresholds fixed before the run, gave 121 of 130 against 119. Decide on the new sessions
    only; numbers pooled with the first run repeat the difference that prompted the second.

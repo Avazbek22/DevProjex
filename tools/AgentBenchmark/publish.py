@@ -47,7 +47,7 @@ def read_csv(name):
 # ---------------------------------------------------------------- export
 
 def check_arm(results, side):
-    """The arm record must be the build the published side names; a reused arm name would mislabel a column."""
+    """The arm record must be the build that runs.json gives for the side; a reused arm name would mislabel a column."""
     record = json.loads((results / 'arms' / f"{side['arm']}.json").read_text(encoding='utf-8'))
     if 'commit' in side and not (record.get('commit') or '').startswith(side['commit']):
         raise benchlib.BenchmarkError(f"{side['arm']} ran {record.get('commit')}, not {side['commit']}")
@@ -113,8 +113,9 @@ TASK_TYPES = (
     ('Where to add a feature', ('feature orientation', 'where to change')),
     ('Review of a change', ('uncommitted change review', 'commit review')),
     ('Cause of a bug', ('bug localization',)),
-    ('Contract of one folder', ('one-folder contract',)),
+    ('Dependencies of one folder', ('one-folder contract',)),
 )
+TYPE_OF_KIND = {kind: name for name, kinds in TASK_TYPES for kind in kinds}
 NUMBERS = ('tool_calls', 'tool_errors', 'context_tokens', 'tool_output_chars', 'turn_limit', 'files_found',
            'files_required', 'tests_found', 'tests_required', 'known_wrong', 'invented_paths')
 
@@ -191,10 +192,10 @@ def summary(data):
     files = {side: data.total(last, side, 'files_found') for side in ('devprojex', 'builtin')}
     wins = sum(data.wins(run, 'repomix') for run in runs)
     return (f"An AI coding agent used **{shares[0]} and {shares[1]} fewer context tokens** with DevProjex than with "
-            f"Repomix in two blind runs of {len(data.tasks)} code-understanding tasks. In the run that also measured "
-            f"Claude Code's own `Read`, `Grep` and `Glob` tools, the agent with DevProjex used "
-            f"{fewer(tokens[last, 'devprojex'], tokens[last, 'builtin'])} fewer context tokens than with those tools, made "
-            f"{(1 - calls['devprojex'] / calls['builtin']) * 100:.0f}% fewer tool calls, and named {files['devprojex']} of the "
+            f"Repomix in two blind runs of {len(data.tasks)} code-understanding tasks. One of the runs also measured "
+            f"Claude Code's own `Read`, `Grep` and `Glob` tools. Compared with them, the agent with DevProjex used "
+            f"{fewer(tokens[last, 'devprojex'], tokens[last, 'builtin'])} fewer context tokens, made "
+            f"{(1 - calls['devprojex'] / calls['builtin']) * 100:.0f}% fewer tool calls, and found {files['devprojex']} of the "
             f"{data.total(last, 'devprojex', 'files_required')} required files against {files['builtin']}. Task by task, the agent "
             f"used fewer tokens with DevProjex than with Repomix in {wins} of {len(runs) * len(data.tasks)} sessions.")
 
@@ -219,15 +220,15 @@ def metrics_table(data, run, sides):
     rows = [
         line('Context tokens', 'context_tokens'),
         line('Tool calls', 'tool_calls'),
-        line(f'Required files named, of {files}', 'files_found', best=max),
-        line(f'Required tests named, of {tests}', 'tests_found', best=max),
+        line(f'Required files found, of {files}', 'files_found', best=max),
+        line(f'Required tests found, of {tests}', 'tests_found', best=max),
         line('Sessions that ran out of turns', 'turn_limit'),
         line(f'Cost of the {len(data.tasks)} sessions', 'cost_usd', show=lambda value: f'${value:.2f}'),
-        line('Session time, total', 'seconds', show=lambda value: f'{int(value):,} s'),
+        line('Total session time', 'seconds', show=lambda value: f'{int(value):,} s'),
         line('Tool output, characters', 'tool_output_chars'),
         line('Tool errors', 'tool_errors'),
-        line('Named files that the key lists as unrelated', 'known_wrong'),
-        line('Named paths that do not exist', 'invented_paths'),
+        line('Unrelated files in the answers', 'known_wrong'),
+        line('Paths in the answers that do not exist', 'invented_paths'),
     ]
     return table([f'{len(data.tasks)} sessions per side, run {run[-1]}'] + [data.labels[side] for side in sides], rows)
 
@@ -244,7 +245,7 @@ def task_type_table(data, runs, other):
                      change(ours, theirs), f'{found[0]} of {needed}', f'{found[1]} of {needed}'])
     label = data.labels[other]
     return table(['Task type', 'Tasks', 'DevProjex, tokens', f'{label}, tokens', 'Difference',
-                  'DevProjex, files', f'{label}, files'], rows, numeric_from=2)
+                  'DevProjex, files found', f'{label}, files found'], rows, numeric_from=2)
 
 
 def judge_table(data, criterion='preference', pairs=None):
@@ -278,10 +279,10 @@ def per_task_table(data, run):
     rows = []
     for task in data.tasks:
         cells = [data.sessions[run, side, task['id']] for side in sides]
-        rows.append([f"{task['id']} {data.base_repo(task)}", task['kind']]
+        rows.append([f"{task['id']} {data.base_repo(task)}", TYPE_OF_KIND[task['kind']]]
                     + [f"{millions(cell['context_tokens'], 2)}, {cell['tool_calls']} calls" for cell in cells]
                     + [' / '.join(str(cell['files_found']) for cell in cells) + f" of {cells[0]['files_required']}"])
-    return table(['Task', 'Type'] + [data.labels[side] for side in sides] + ['Required files named, same order'], rows, numeric_from=2)
+    return table(['Task', 'Type'] + [data.labels[side] for side in sides] + ['Required files found, in the same order'], rows, numeric_from=2)
 
 
 def previous_release_table(data):
@@ -291,8 +292,8 @@ def previous_release_table(data):
         files = [data.total(run, side, 'files_found') for side in sides]
         rows.append([run[-1], f'{ours:,}', f'{old:,}', fewer(ours, old) + ' fewer', files[0], files[1]])
     needed = data.total(next(iter(data.runs)), 'devprojex', 'files_required')
-    return table(['Run', 'DevProjex, tokens', 'DevProjex 5.2, tokens', 'Difference', f'DevProjex, files of {needed}',
-                  f'DevProjex 5.2, files of {needed}'], rows)
+    return table(['Run', 'DevProjex, tokens', 'DevProjex 5.2, tokens', 'Difference', f'DevProjex, files found of {needed}',
+                  f'DevProjex 5.2, files found of {needed}'], rows)
 
 
 def repositories_table(data):
@@ -307,6 +308,10 @@ def repositories_table(data):
     return table(['Repository', 'Language', 'Version', 'Tracked files', 'Tasks'], rows, numeric_from=3, numeric_to=4)
 
 
+def counted(number, noun):
+    return f'{number} required {noun}' + ('' if number == 1 else 's')
+
+
 def task_list(data):
     blocks = []
     for task in data.tasks:
@@ -314,10 +319,11 @@ def task_list(data):
         stand = data.repos[task['repo']].get('fixture', {}).get('kind')
         where = data.base_repo(task) + {'uncommitted-edits': ', with uncommitted edits', 'commit': ', with one new commit',
                                         None: ''}[stand]
+        files = len(set(key['core']) | set(key['supporting']))
         blocks.append('\n'.join([
-            f"### {task['id']}: {task['kind']} ({where})", '',
+            f"### {task['id']}: {TYPE_OF_KIND[task['kind']]} ({where})", '',
             '> ' + task['text'].strip().replace('\n', '\n> '), '',
-            f"Key: {len(set(key['core']) | set(key['supporting']))} required files, {len(key['tests'])} required tests."]))
+            f"Key: {counted(files, 'file')}, {counted(len(key['tests']), 'test')}."]))
     return '\n\n'.join(blocks)
 
 
@@ -389,7 +395,7 @@ def sides_chart(data, theme):
     colors, run = THEMES[theme or 'light'], 'run-2'
     files = data.total(run, 'devprojex', 'files_required')
     panels = (('Context tokens', 'lower is better', 'context_tokens', millions, None),
-              (f'Required files named, of {files}', 'higher is better', 'files_found', str, files),
+              (f'Required files found, of {files}', 'higher is better', 'files_found', str, files),
               ('Tool calls', 'lower is better', 'tool_calls', str, None))
     label_width, panel_width, bar_width, top, pitch, bar_height = 196, 228, 160, 60, 34, 18
     body, summary = [], []
