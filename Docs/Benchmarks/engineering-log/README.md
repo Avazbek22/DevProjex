@@ -1,21 +1,101 @@
-# Agent benchmark log
+# Engineering log of the agent benchmarks
 
-One file per day on which an agent benchmark decided something about the DevProjex MCP server.
-Each file records what was measured, on which commits, how the sessions were run, what the
-numbers were, which changes were kept, which were rolled back, and why. The purpose is practical:
-an idea that already failed should not be tried again without new evidence, and a change that
-worked should not be undone by accident.
+This is the working record behind the [benchmark results](../README.md): one file per day on which
+a measurement decided something about the DevProjex MCP server. Each file says what was measured,
+on which commits, what the numbers were, which changes were kept, which were rolled back, and why.
 
-Related documents:
+The purpose is practical. An idea that already failed should not be tried again without new
+evidence, and a change that worked should not be undone by accident.
 
-- [Benchmark-History.md](../Benchmark-History.md): the September 2026 series told as a narrative,
+**Looking for the results of the current release?** They are on the
+[results page](../README.md). The entries here describe development builds on the day they were
+measured, and many of them describe a problem that a later entry fixed.
+
+Related pages:
+
+- [Methodology.md](../Methodology.md): how a session is run, what each number means, and how to
+  read the tables of this log.
+- [Benchmark-History.md](../../Benchmark-History.md): the September 2026 series told as a narrative,
   with the agents' and the judge's words quoted verbatim.
-- [Ranking.md](../Ranking.md): the frozen ranking protocol and every result measured with it.
-- [Benchmarks.md](../Benchmarks.md): scan and pipeline timings, measured without a model.
-- The `v5.2-*.json` files in this folder are raw GUI, TUI and journal timing samples quoted in
-  [Release-5.2-Stabilization.md](../Release-5.2-Stabilization.md). They are not part of this log.
+- [Ranking.md](../../Ranking.md): the frozen ranking protocol and every result measured with it.
+- [Benchmarks.md](../../Benchmarks.md): scan and pipeline timings, measured without a model.
+- [tools/AgentBenchmark](../../../tools/AgentBenchmark/README.md): the stand that reproduces the
+  November series from a checkout.
 
-## Days
+## By topic
+
+What was tried, what became of it, and the entry that holds the numbers.
+
+### Measuring
+
+| What was tried | Result | Entry |
+|---|---|---|
+| Characters divided by four as the token estimate | Kept: within about 5% of two tokenizers | [2026-08-29](2026-08-29.md) |
+| A ranking protocol frozen before its first run | Kept as the gate for every change to dependency facts | [2026-09-07](2026-09-07.md) |
+| Two servers in one session, tokens estimated from characters | Replaced by one server per session, the client's own token counts and a judge that reads both orders | [2026-09-12](2026-09-12.md), [2026-09-13](2026-09-13.md) |
+| A timing gate for ranking changes | Replaced: it changed its verdict on identical code | [2026-09-11](2026-09-11.md) |
+| The first keys and the first judge | Corrected: keys checked against the code, a judge that counts only contradictions with the key | [2026-11-08](2026-11-08.md) |
+| Codex CLI as a second client, replay of recorded calls without a model, evidence for missed paths | Kept in the stand | [2026-11-10](2026-11-10.md) |
+| The same build measured twice | Spread recorded; thresholds smaller than it were dropped | [2026-11-12](2026-11-12.md) |
+| Claude Code's own file tools as a side | Kept in the stand | [2026-11-14](2026-11-14.md) |
+
+### Tool list and descriptions
+
+| What was tried | Result | Entry |
+|---|---|---|
+| Tool schemas without the keyword that made the client drop `get_file` (#342) | Kept | [2026-09-10](2026-09-10.md) |
+| A smaller tool catalog and instructions that depend on the number of roots (#399, #401) | Kept | [2026-09-13](2026-09-13.md) |
+| `related_files` described by the questions it answers (#505) | Merged without a measured effect | [2026-11-08](2026-11-08.md) |
+| Renaming `related_files` (#507) | Closed: no gain, and it breaks clients that allow the tool by name | [2026-11-08](2026-11-08.md) |
+| `list_projects` not needed with one root (#544) | Kept | [2026-11-10](2026-11-10.md) |
+| Parameters published only on the tools where they apply (#546) | Kept | [2026-11-12](2026-11-12.md) |
+| The reduced tool set as the default (#550) | Kept | [2026-11-14](2026-11-14.md) |
+
+### Search
+
+| What was tried | Result | Entry |
+|---|---|---|
+| The path written once per file in search output (#366) | Kept | [2026-09-11](2026-09-11.md) |
+| Notices once per session and a cap on search output (#347) | Kept for the cap | [2026-09-11](2026-09-11.md) |
+| Declaration headers per file and stored results (#387) | Kept | [2026-09-11](2026-09-11.md) |
+| The first declaration body inside a search result (#403) | Kept | [2026-09-13](2026-09-13.md) |
+| A body limit of 3,000 characters | Rolled back; 1,800 characters kept (#415) | [2026-09-15](2026-09-15.md) |
+| Declaration search over MCP with name parsing (#457) | Kept | [2026-09-29](2026-09-29.md) |
+| Comment hits and members of large declarations (#547) | Kept | [2026-11-12](2026-11-12.md) |
+| Several declaration bodies in one response; never the same lines twice | Dropped on counts, not built | [2026-11-14](2026-11-14.md) |
+
+### Reading files and trees
+
+| What was tried | Result | Entry |
+|---|---|---|
+| Batched reads of several files and ranges (#331) | Kept | [2026-09-08](2026-09-08.md) |
+| A ready batched call printed after a search (#502) | Merged; the printed call was not used | [2026-11-08](2026-11-08.md) |
+| A `Tests for this file:` line in `get_file` (#503) | Kept: agents follow it | [2026-11-08](2026-11-08.md) |
+| The structure of a long file in place of its text (#516, #518) | Kept | [2026-11-09](2026-11-09.md) |
+| Small folders expanded in `get_tree` (#519) | Closed: the listing turned into extra reads | [2026-11-09](2026-11-09.md) |
+| Tree depth counted from the requested path (#533) | Kept | [2026-11-10](2026-11-10.md) |
+| Batch reads that return structure for what does not fit (#545) | Kept after a repeat run | [2026-11-12](2026-11-12.md) |
+
+### Dependencies and ranking
+
+| What was tried | Result | Entry |
+|---|---|---|
+| Ranking by global importance | Stays experimental; `focus-v1` passes its gates | [2026-09-07](2026-09-07.md) |
+| C# generic-call evidence and the entry-point role (#367) | Kept | [2026-09-10](2026-09-10.md), [2026-09-11](2026-09-11.md) |
+| Python module constants in the dependency engine | Rolled back: ranking regressed | [2026-09-11](2026-09-11.md) |
+| Dependency facts for twelve languages (#392) | Kept | [2026-09-12](2026-09-12.md) |
+| Dependency configuration read from the project in narrowed views (#488, #491) | Kept | [2026-11-07](2026-11-07.md) |
+| A change focus in `related_files` (#508) | Closed | [2026-11-08](2026-11-08.md) |
+| Faster dependency indexing (#517, #520) | Kept; four other candidates rejected | [2026-11-09](2026-11-09.md) |
+| The `Exported by:` line for package manifests (#534) | Kept | [2026-11-10](2026-11-10.md) |
+
+### Runtime
+
+| What was tried | Result | Entry |
+|---|---|---|
+| .NET 11 in place of .NET 10 | Not done: no gain that would pay for a larger executable and a slower search | [2026-11-14](2026-11-14.md) |
+
+## By date
 
 | Day | Subject |
 |---|---|
@@ -86,62 +166,6 @@ Related documents:
 17. **A runtime measured before a decision** (14 November). The same code on .NET 10 and
     .NET 11: a little less processor time, no less memory, a larger executable and a slower
     interface search. The move was not made.
-
-## How the sessions were run
-
-- **Stand.** [tools/AgentBenchmark](../../tools/AgentBenchmark/README.md) reproduces the November
-  series from a checkout: pinned clones, host builds, runner, key metrics, judge and report.
-- **Client.** Headless Claude Code (`claude -p`) with `--strict-mcp-config` and no built-in file
-  tools, so the agent can only use the MCP server under test. The Codex series of 10 and 12
-  November ran on Codex CLI under the stand's isolation profile, with the same restriction.
-  One side of the run of 12 November is the exception by design: Claude Code with only its
-  `Read`, `Grep` and `Glob` tools and no MCP server.
-- **Model.** Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) for every session and every judge
-  call, with two exceptions: the four-server run of 10 September used a larger Claude model, and
-  the Codex series of 10 and 12 November used `gpt-6-luna` at low reasoning effort, without a
-  judge. Their costs are calculated from published API prices for the recorded tokens.
-- **Anonymity.** Each server is registered under a neutral name (`server_b`, `server_m` and so on).
-  The agent does not know which product it is using. The judge sees the answers as `Answer A`
-  and `Answer B`, with product and tool names removed.
-- **Sources.** September sessions were rebuilt on 7 October from the session log after the stand
-  was emptied; the printed tables survived, the per-session transcripts did not. November stands
-  are kept with their raw session summaries.
-- **Builds.** Each file lists the exact commit of every DevProjex build. A build marked
-  *local merge* was compiled from a temporary merge of the named PR heads onto the named base,
-  because the PRs were not merged yet; that merge commit exists only on the benchmark machine.
-
-## How to read the tables
-
-- **One column per build.** The column header names the build by version and commit, for example
-  `v5.2.2 029270bd`. Every row compares the same tasks and the same number of sessions.
-- **Context tokens** (November files): every input token the model processed during a session,
-  cached input included. Each tool call resends the whole conversation so far, so this number
-  follows the number of calls more than the size of individual responses.
-- **New input tokens** (September files from 13 September): input tokens without cache reads, as
-  the client reported them. Before 13 September, tokens were estimated as characters returned
-  divided by four (see [2026-09-12](2026-09-12.md)).
-- **Key files.** Each task has a key written against the repository: required files, required
-  tests, files that are acceptable to name, and files known to be unrelated. "59/87" means 59 of
-  87 required file mentions over all sessions of that build.
-- **Invented paths**: paths in an answer that do not exist in the repository. They are counted
-  separately from existing but unrelated files.
-- **Judge tables** have four columns: pairs won by the first build, pairs won by the second, ties,
-  and order-dependent pairs. The judge reads every pair twice with the answers swapped; a pair
-  counts as won only when both readings agree, otherwise it is order-dependent.
-- **Missed paths** (from 10 November): for a required path that an answer did not name, whether
-  the server never showed it, listed it, or showed its content.
-- **Fixed part of a request** (12 November): what the system prompt, the tool catalog and the
-  task cost on every model request. For Claude Code it is read from the first request of a
-  session. Codex CLI reports usage for a whole session, so there it is fitted per tool call,
-  together with the tool output read again by later calls.
-- **Model requests** (from 12 November): the model responses of a session. One response can
-  carry several tool calls, so this number is lower than the number of calls.
-- **Sample size.** Two or three sessions per task and build, unless a file says otherwise. On
-  identical code the judge has split 6 to 1 over 12 pairs, one build on one task has varied by a
-  factor of two in tokens, and ten sessions per task have differed by 18 calls in one task and
-  by 20 of 230 in total. With one session per task, one build measured twice in a day has
-  differed by 60 calls of 434 and by 2.32 of 14.78 million context tokens. A difference smaller
-  than that is not a result.
 
 ## Rules established by these runs
 
