@@ -99,16 +99,20 @@ Run 1 was done earlier on the same day, on DevProjex `059f95af`. Run 2 used `1f9
 | Paths in the answers that do not exist | 4 | **1** |
 <!-- /generated:run-1 -->
 
-In the chart below, every dot is one session. When the blue dot is to the left of the grey dot, the agent used fewer context tokens with DevProjex than with Repomix on that task.
+Each run has one session per task and side, and two runs of the same tool give different numbers. Nothing changed in Repomix between the runs, but its 18 sessions used 14.8M context tokens in run 1 and 12.5M in run 2. That is why this page shows both runs. With DevProjex the agent used 40.9% fewer tokens than with Repomix in one run and 28.8% fewer in the other.
+
+### Task by task
+
+Each task has two bars: the context tokens with DevProjex and with Repomix. The chart adds the two runs together, so every bar is two sessions. The tasks are sorted by the saving, with the largest saving at the top.
 
 <!-- generated:chart-per-task -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/per-task-dark.svg">
-  <img src="charts/per-task-light.svg" width="880" alt="Context tokens of each of the 18 tasks with DevProjex and with Repomix. Run 1: fewer context tokens with DevProjex than with Repomix in 17 of 18 tasks. Run 2: fewer context tokens with DevProjex than with Repomix in 15 of 18 tasks.">
+  <img src="charts/per-task-light.svg" width="880" alt="Context tokens of each of the 18 tasks with DevProjex and with Repomix, two runs added together. The agent used fewer tokens with DevProjex in 17 of 18 tasks: from 79% fewer in P1 to 2% more in T4.">
 </picture>
 <!-- /generated:chart-per-task -->
 
-Each run has one session per task and side, and two runs of the same tool give different numbers. Nothing changed in Repomix between the runs, but its 18 sessions used 14.8M context tokens in run 1 and 12.5M in run 2. That is why this page shows both runs. With DevProjex the agent used 40.9% fewer tokens than with Repomix in one run and 28.8% fewer in the other, and it used fewer tokens in 32 of the 36 sessions.
+With DevProjex the agent used fewer tokens in 17 of the 18 tasks, and in 32 of the 36 single sessions. The numbers of every session are in the two tables below.
 
 <details>
 <summary>Run 1, task by task</summary>

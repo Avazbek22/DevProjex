@@ -423,59 +423,53 @@ def sides_chart(data, theme):
     return svg(880, height, f'DevProjex, Repomix and Claude Code’s own tools on {len(data.tasks)} tasks', description, body)
 
 
+def saving(ours, theirs):
+    percent = round((1 - ours / theirs) * 100)
+    if percent == 0:
+        return 'the same'
+    return f'{percent}% fewer' if percent > 0 else f'{-percent}% more'
+
+
 def tasks_chart(data, theme):
-    """One dot per session for DevProjex and Repomix; with theme None, only the description."""
+    """Two bars per task, both runs added together, largest saving first; with theme None, only the description."""
     colors = THEMES[theme or 'light']
-    label_width, panel_width, gap, top, pitch, heading, spacing = 170, 330, 30, 72, 18, 22, 6
-    largest = max(row['context_tokens'] for (run, side, _), row in data.sessions.items() if side in ('devprojex', 'repomix'))
-    limit = (int(largest / 200_000) + 1) * 200_000
-    plot = panel_width - 12
-    layout, y = [], top
-    for name, kinds in TASK_TYPES:
-        layout.append((y + 14, name, None))
-        y += heading
-        for task in data.of_type(kinds):
-            layout.append((y + pitch / 2, None, task))
-            y += pitch
-        y += spacing
-    bottom = y - spacing + 4
-    body = [f'<circle cx="{label_width + 5}" cy="14" r="5" fill="{colors["accent"]}"/>',
-            text(label_width + 16, 18.5, 'DevProjex', colors['text']),
-            f'<circle cx="{label_width + 105}" cy="14" r="4.5" fill="{colors["other"]}"/>',
-            text(label_width + 116, 18.5, 'Repomix', colors['text'])]
-    for center, name, task in layout:
-        if name:
-            body.append(text(0, center, name, colors['muted'], weight=600, size=12))
-        else:
-            body.append(f'<text x="0" y="{number(center + 4.5)}" fill="{colors["text"]}">{task["id"]}'
-                        f'<tspan fill="{colors["muted"]}" dx="6">{data.base_repo(task)}</tspan></text>')
-    summary = []
-    for index, run in enumerate(data.runs):
-        x = label_width + index * (panel_width + gap)
-        wins = data.wins(run, 'repomix')
-        summary.append(f'Run {run[-1]}: fewer context tokens with DevProjex than with Repomix in {wins} of {len(data.tasks)} tasks')
-        body.append(f'<text x="{x}" y="50" fill="{colors["text"]}" font-weight="600">Run {run[-1]}'
-                    f'<tspan fill="{colors["muted"]}" font-weight="400" dx="8" font-size="12">'
-                    f'fewer tokens with DevProjex in {wins} of {len(data.tasks)} tasks</tspan></text>')
-        for tick in range(0, limit + 1, 500_000):
-            tick_x = x + tick / limit * plot
-            body.append(f'<path d="M{number(tick_x)} {top - 4}V{bottom}" stroke="{colors["axis" if tick == 0 else "grid"]}"/>')
-            body.append(text(tick_x, bottom + 16, '0' if tick == 0 else millions(tick), colors['muted'], anchor='middle', size=12))
-        body.append(text(x + plot / 2, bottom + 36, 'context tokens of one session', colors['muted'], anchor='middle', size=12))
-        for center, name, task in layout:
-            if name:
-                continue
-            ours, theirs = (x + data.sessions[run, side, task['id']]['context_tokens'] / limit * plot
-                            for side in ('devprojex', 'repomix'))
-            body.append(f'<path d="M{number(ours)} {number(center)}H{number(theirs)}" stroke="{colors["axis"]}" stroke-width="2"/>')
-            body.append(f'<circle cx="{number(theirs)}" cy="{number(center)}" r="4.5" fill="{colors["other"]}"/>')
-            body.append(f'<circle cx="{number(ours)}" cy="{number(center)}" r="5" fill="{colors["accent"]}" '
-                        f'stroke="{colors["surface"]}" stroke-width="2"/>')
-    description = (f'Context tokens of each of the {len(data.tasks)} tasks with DevProjex and with Repomix. '
-                   + '. '.join(summary) + '.')
+    width, label_width, note_width, top, pitch, bar_height, gap = 880, 170, 104, 44, 26, 8, 2
+    plot = width - label_width - note_width
+    rows = []
+    for task in data.tasks:
+        ours, theirs = (sum(data.sessions[run, side, task['id']]['context_tokens'] for run in data.runs)
+                        for side in ('devprojex', 'repomix'))
+        rows.append((task, ours, theirs))
+    rows.sort(key=lambda row: row[1] / row[2])
+    limit = (int(max(max(ours, theirs) for _, ours, theirs in rows) / 500_000) + 1) * 500_000
+    bottom = top + len(rows) * pitch
+    wins = sum(ours < theirs for _, ours, theirs in rows)
+    body = [bar(label_width, 9, 14, bar_height, colors['accent']),
+            text(label_width + 20, 17.5, 'DevProjex', colors['text']),
+            bar(label_width + 102, 9, 14, bar_height, colors['other']),
+            text(label_width + 122, 17.5, 'Repomix', colors['text']),
+            text(width, 17.5, 'tokens with DevProjex', colors['muted'], anchor='end', size=12)]
+    for tick in range(0, limit + 1, 500_000):
+        tick_x = label_width + tick / limit * plot
+        body.append(f'<path d="M{number(tick_x)} {top - 8}V{bottom}" stroke="{colors["axis" if tick == 0 else "grid"]}"/>')
+        body.append(text(tick_x, bottom + 16, '0' if tick == 0 else millions(tick), colors['muted'], anchor='middle', size=12))
+    body.append(text(label_width + plot / 2, bottom + 36, 'context tokens of one task, two runs added together',
+                     colors['muted'], anchor='middle', size=12))
+    for index, (task, ours, theirs) in enumerate(rows):
+        y = top + index * pitch
+        baseline = y + bar_height + gap / 2 + 4.5
+        body.append(f'<text x="0" y="{number(baseline)}" fill="{colors["text"]}">{task["id"]}'
+                    f'<tspan fill="{colors["muted"]}" dx="6">{data.base_repo(task)}</tspan></text>')
+        body.append(bar(label_width, y, ours / limit * plot, bar_height, colors['accent']))
+        body.append(bar(label_width, y + bar_height + gap, theirs / limit * plot, bar_height, colors['other']))
+        body.append(text(width, baseline, saving(ours, theirs), colors['text'], anchor='end'))
+    first, last = rows[0], rows[-1]
+    description = (f'Context tokens of each of the {len(rows)} tasks with DevProjex and with Repomix, two runs added together. '
+                   f'The agent used fewer tokens with DevProjex in {wins} of {len(rows)} tasks: from '
+                   f'{saving(first[1], first[2])} in {first[0]["id"]} to {saving(last[1], last[2])} in {last[0]["id"]}.')
     if theme is None:
         return description
-    return svg(880, bottom + 46, 'Context tokens per task with DevProjex and with Repomix', description, body)
+    return svg(width, bottom + 46, 'Context tokens per task with DevProjex and with Repomix', description, body)
 
 
 # ---------------------------------------------------------------- render
