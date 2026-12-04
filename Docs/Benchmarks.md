@@ -1,11 +1,15 @@
-# Benchmarks
+# Benchmarks: scan and pipeline timings
+
+> **This page holds timings of the scan and export pipeline, measured without a model in September 2026 on
+> DevProjex 5.1 and on builds on the way to 5.2.** What an AI agent spends with DevProjex, with Repomix and
+> with Claude Code's own tools on the current release is on the [benchmark results](Benchmarks/README.md) page.
 
 These measurements are reproducible observations, not general performance
 claims. The harness and pinned inputs are in
 [`tools/ScanBenchmark`](../tools/ScanBenchmark/README.md).
 How these numbers, and the agent-session comparisons with Repomix, changed between
 5.1 and 5.2 is told in [Benchmark-History.md](Benchmark-History.md); every agent benchmark day,
-with what was kept and what was rolled back, is logged in [Benchmarks/](Benchmarks/README.md).
+with what was kept and what was rolled back, is in the [engineering log](Benchmarks/engineering-log/README.md).
 
 ## Cold scan against Repomix
 

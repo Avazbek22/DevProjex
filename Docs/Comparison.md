@@ -1,5 +1,9 @@
 # Comparison notes
 
+> **These notes summarise scan timings and response sizes measured in September 2026, on DevProjex 5.1 and
+> on builds on the way to 5.2.** What an AI agent spends with each tool on the current release is on the
+> [benchmark results](Benchmarks/README.md) page.
+
 DevProjex and Repomix can both turn a repository into a context document, but
 their selection, binary, output, secret-checking, and token-estimation semantics
 are different. The reproducible measurements and exact commands are in

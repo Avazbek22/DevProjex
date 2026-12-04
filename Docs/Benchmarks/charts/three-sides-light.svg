@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 158" width="880" height="158" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13">
+<title>DevProjex, Repomix and Claude Code’s own tools on 18 tasks</title>
+<desc>Run 2, 18 tasks. Context tokens: DevProjex 8.9M, Repomix 12.5M, Claude Code’s own tools 10.6M. Required files found, of 84: DevProjex 78, Repomix 66, Claude Code’s own tools 64. Tool calls: DevProjex 331, Repomix 374, Claude Code’s own tools 454.</desc>
+<text x="0" y="73.5" fill="#1f2328" text-anchor="start" font-weight="600">DevProjex</text>
+<text x="0" y="107.5" fill="#59636e" text-anchor="start">Repomix</text>
+<text x="0" y="141.5" fill="#59636e" text-anchor="start">Claude Code&#8217;s own tools</text>
+<text x="196" y="20" fill="#1f2328" text-anchor="start" font-weight="600">Context tokens</text>
+<text x="196" y="38" fill="#59636e" text-anchor="start" font-size="12">lower is better</text>
+<path d="M196 60h109.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-109.9z" fill="#2a78d6"/>
+<text x="317.9" y="73.5" fill="#1f2328" text-anchor="start" font-weight="600">8.9M</text>
+<path d="M196 94h156a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-156z" fill="#8c959f"/>
+<text x="364" y="107.5" fill="#59636e" text-anchor="start">12.5M</text>
+<path d="M196 128h132.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-132.5z" fill="#8c959f"/>
+<text x="340.5" y="141.5" fill="#59636e" text-anchor="start">10.6M</text>
+<path d="M196 52V154" stroke="#c8ced6"/>
+<text x="424" y="20" fill="#1f2328" text-anchor="start" font-weight="600">Required files found, of 84</text>
+<text x="424" y="38" fill="#59636e" text-anchor="start" font-size="12">higher is better</text>
+<path d="M424 60h144.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-144.6z" fill="#2a78d6"/>
+<text x="580.6" y="73.5" fill="#1f2328" text-anchor="start" font-weight="600">78</text>
+<path d="M424 94h121.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-121.7z" fill="#8c959f"/>
+<text x="557.7" y="107.5" fill="#59636e" text-anchor="start">66</text>
+<path d="M424 128h117.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-117.9z" fill="#8c959f"/>
+<text x="553.9" y="141.5" fill="#59636e" text-anchor="start">64</text>
+<path d="M424 52V154" stroke="#c8ced6"/>
+<text x="652" y="20" fill="#1f2328" text-anchor="start" font-weight="600">Tool calls</text>
+<text x="652" y="38" fill="#59636e" text-anchor="start" font-size="12">lower is better</text>
+<path d="M652 60h112.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-112.7z" fill="#2a78d6"/>
+<text x="776.7" y="73.5" fill="#1f2328" text-anchor="start" font-weight="600">331</text>
+<path d="M652 94h127.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-127.8z" fill="#8c959f"/>
+<text x="791.8" y="107.5" fill="#59636e" text-anchor="start">374</text>
+<path d="M652 128h156a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-156z" fill="#8c959f"/>
+<text x="820" y="141.5" fill="#59636e" text-anchor="start">454</text>
+<path d="M652 52V154" stroke="#c8ced6"/>
+</svg>

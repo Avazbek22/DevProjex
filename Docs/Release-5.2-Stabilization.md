@@ -29,7 +29,7 @@ costs. Fixed animation delays and UI pacing are outside scope.
 
 ## Real DevProjex combined backend A/B
 
-The primary evidence is [the recorded backend comparison](Benchmarks/v5.2-gui-backend.json):
+The primary evidence is [the recorded backend comparison](Benchmarks/app-timings/v5.2-gui-backend.json):
 baseline `dfcaff70` versus `0ec72b78`, .NET SDK 10.0.401 / runtime 10.0.12, on the same
 frozen physical DevProjex working tree. The workload includes the then-pending regression,
 probe, and report files. Compression and redaction are disabled; default GUI selection
@@ -140,7 +140,7 @@ JSON serialization. No persistent cache, storage format, or new store interface 
 
 ### Compression-enabled loading and partial-selection reuse
 
-[The transformed-load samples](Benchmarks/v5.2-gui-transformed.json) record two separate
+[The transformed-load samples](Benchmarks/app-timings/v5.2-gui-transformed.json) record two separate
 read-only diagnostics on DevProjex. Both use body compression with redaction disabled,
 one window-lifetime compression session, and a fresh metrics pipeline per load. Session
 construction is outside the timed loop; native cold preparation is included in Run 0.
@@ -238,7 +238,7 @@ No accidental startup of the MCP server, TUI, or dependency-facts engine was fou
 the normal GUI route. Desktop IPC and live-session monitoring serve existing contracts.
 
 The opt-in `cf78e962` probe measures isolated synthetic journal directories, never actual
-user journals. [All twelve observations are recorded](Benchmarks/v5.2-journal-startup.json).
+user journals. [All twelve observations are recorded](Benchmarks/app-timings/v5.2-journal-startup.json).
 Default retention remains 200 sessions / 30 days; valid recent fixtures are restored
 outside timing. Each fixture has one first observation and three repeated observations
 in the same process. Setup warms filesystem data and serializer metadata, so these are
@@ -260,7 +260,7 @@ count is at or below the configured maximum and every file has a recent write ti
 No verified subset can be eligible for deletion in that case. A reparse point, unreadable
 metadata, an expired file, or an excess count takes the existing validation/deletion path.
 The live-session registry is still read; cleanup is neither deferred nor rescheduled.
-The [follow-up samples](Benchmarks/v5.2-journal-startup-fastpath.json) used the same
+The [follow-up samples](Benchmarks/app-timings/v5.2-journal-startup-fastpath.json) used the same
 isolated fixture and Release test harness, but are not an interleaved A/B run:
 
 | Valid journal headers presented | Previous warm median | Fast-path warm median | Previous / new current-thread allocation |
@@ -279,7 +279,7 @@ whole-second project-load delay. Targeted journal retention tests and the opt-in
 The opt-in `GuiBackendLoadMeasurementTests` now uses the production folder-refresh path,
 `RefreshDiscoveryCaches`, instead of fully invalidating compiled ignore matchers on
 every iteration. The earlier form of this local probe overstated normal warm reload cost;
-it did not indicate a regression in the production load path. The [six recorded samples](Benchmarks/v5.2-gui-backend-normal-folder-load.json)
+it did not indicate a regression in the production load path. The [six recorded samples](Benchmarks/app-timings/v5.2-gui-backend-normal-folder-load.json)
 on the current DevProjex tree contain 2,723 selected files. The first headless backend
 load took 695.49 ms; subsequent loads took 250.25, 181.48, 113.52, 110.52, and
 102.29 ms as the process and filesystem warmed. Background metrics publication took
@@ -315,7 +315,7 @@ implementation and fixed UI timings remain unchanged.
 
 The terminal workspace now opens without computing full content-output metrics that are
 not displayed by the initial TUI tree. An explicit request for the full plan still
-computes those metrics. [Two recorded real-root runs](Benchmarks/v5.2-tui-deferred-content-metrics.json)
+computes those metrics. [Two recorded real-root runs](Benchmarks/app-timings/v5.2-tui-deferred-content-metrics.json)
 used alternating full and deferred backend paths, each with one warm-up pair and five
 measured pairs. The included corpus grew by one file between runs, so their timing
 distributions are reported separately rather than pooled.
@@ -688,7 +688,7 @@ Source archives and other non-`bin`/`obj` temporary outputs are additional pendi
 ## Evidence and reproducibility
 
 The working verification ledger is `artifacts/release-stabilization/verification-log.md`.
-The durable combined A/B evidence is [v5.2-gui-backend.json](Benchmarks/v5.2-gui-backend.json),
+The durable combined A/B evidence is [v5.2-gui-backend.json](Benchmarks/app-timings/v5.2-gui-backend.json),
 containing 124 timing/allocation samples, measurement boundaries, and the invariant check.
 Committed regression tests and benchmark harnesses are the reproducible evidence; this
 document excludes personal environment paths and operational account information.

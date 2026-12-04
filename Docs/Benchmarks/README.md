@@ -1,180 +1,322 @@
-# Agent benchmark log
+# DevProjex vs Repomix and Claude Code's own tools: benchmark results
 
-One file per day on which an agent benchmark decided something about the DevProjex MCP server.
-Each file records what was measured, on which commits, how the sessions were run, what the
-numbers were, which changes were kept, which were rolled back, and why. The purpose is practical:
-an idea that already failed should not be tried again without new evidence, and a change that
-worked should not be undone by accident.
+<!-- generated:summary -->
+An AI coding agent used **40.9% and 28.8% fewer context tokens** with DevProjex than with Repomix in two blind runs of 18 code-understanding tasks. One of the runs also measured Claude Code's own `Read`, `Grep` and `Glob` tools. Compared with them, the agent with DevProjex used 16.5% fewer context tokens, made 27% fewer tool calls, and found 78 of the 84 required files against 64. Task by task, the agent used fewer tokens with DevProjex than with Repomix in 32 of 36 sessions.
+<!-- /generated:summary -->
 
-Related documents:
+*Measured on 12 November 2026 with Claude Haiku 4.5 in Claude Code, on DevProjex builds `059f95af` and `1f90ac4b` (both are part of release 5.2.5) and Repomix 1.19.0.*
 
-- [Benchmark-History.md](../Benchmark-History.md): the September 2026 series told as a narrative,
-  with the agents' and the judge's words quoted verbatim.
-- [Ranking.md](../Ranking.md): the frozen ranking protocol and every result measured with it.
-- [Benchmarks.md](../Benchmarks.md): scan and pipeline timings, measured without a model.
-- The `v5.2-*.json` files in this folder are raw GUI, TUI and journal timing samples quoted in
-  [Release-5.2-Stabilization.md](../Release-5.2-Stabilization.md). They are not part of this log.
+<!-- generated:chart-three-sides -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/three-sides-dark.svg">
+  <img src="charts/three-sides-light.svg" width="880" alt="Run 2, 18 tasks. Context tokens: DevProjex 8.9M, Repomix 12.5M, Claude Code’s own tools 10.6M. Required files found, of 84: DevProjex 78, Repomix 66, Claude Code’s own tools 64. Tool calls: DevProjex 331, Repomix 374, Claude Code’s own tools 454.">
+</picture>
+<!-- /generated:chart-three-sides -->
 
-## Days
+<!-- generated:headline -->
+| Context tokens, 18 tasks | DevProjex | Repomix | Claude Code's own tools | DevProjex against Repomix |
+|---|---:|---:|---:|---:|
+| Run 1 | **8.7M** | 14.8M | not measured | 40.9% fewer |
+| Run 2 | **8.9M** | 12.5M | 10.6M | 28.8% fewer |
+<!-- /generated:headline -->
 
-| Day | Subject |
+**On this page:** [What was measured](#what-was-measured) · [Three sides](#three-sides-devprojex-repomix-claude-codes-own-tools) · [Two runs against Repomix](#two-runs-against-repomix) · [Results by task type](#results-by-task-type) · [Quality of the answers](#quality-of-the-answers) · [Where the tokens go](#where-the-tokens-go) · [What these runs cover](#what-these-runs-cover) · [Run it yourself](#run-it-yourself) · [Data](#data)
+
+**Related pages:** [how the benchmark is run](Methodology.md) · [the 18 tasks](Tasks.md) · [engineering log](engineering-log/README.md)
+
+## What was measured
+
+Each task is a question that a developer asks about a repository they do not know: where a bug comes from, what a planned change touches, where a new feature belongs, what a commit changed. The agent explores the repository and answers with an explanation, the files to read or change, and the tests that cover them. It does not edit code.
+
+The same agent answered every task in three ways, one way per session:
+
+| Side | What the agent can use |
 |---|---|
-| [2026-08-29](2026-08-29.md) | Token estimate calibrated against cl100k and o200k; divisor 4 kept |
-| [2026-09-07](2026-09-07.md) | Scan speed against Repomix; frozen ranking protocol: importance ranking stays experimental, `focus-v1` passes its gates |
-| [2026-09-08](2026-09-08.md) | First hands-on comparison with Repomix; the defect list fixed in #308 and #331 |
-| [2026-09-09](2026-09-09.md) | Ranking and dependency facts checked against the code; three defects confirmed (#338) |
-| [2026-09-10](2026-09-10.md) | First blind runs; `get_file` hidden by its schema and the redactor breaking code, both fixed in #342 |
-| [2026-09-11](2026-09-11.md) | The task profile decides which tool is cheaper; whole-file reads explained; Python constants rolled back; the ranking timing gate replaced |
-| [2026-09-12](2026-09-12.md) | Unused capabilities, silent truncation and "tokens" that were characters divided by four; #391 and #392 |
-| [2026-09-13](2026-09-13.md) | One server per session; lighter tool catalog; first declaration body in search results |
-| [2026-09-15](2026-09-15.md) | Declaration body limit set to 1,800 characters |
-| [2026-09-29](2026-09-29.md) | Release QA runs on four task sets; #457 |
-| [2026-09-30](2026-09-30.md) | Final 5.2 series: eleven tasks, eight repositories |
-| [2026-11-07](2026-11-07.md) | #488 and #491 for narrowed views; check before release; v5.2.2 against master and Repomix on fourteen tasks |
-| [2026-11-08](2026-11-08.md) | #502, #503 and #505 measured; #507 and #508 closed; keys and judge corrected; #509 to #513 measured |
-| [2026-11-09](2026-11-09.md) | #516 and #518 kept, #519 closed; blind run on rich and FluentValidation; #517 and #520 |
-| [2026-11-10](2026-11-10.md) | `get_tree` depth from the requested path (#533) and the `Exported by:` line (#534) measured and kept; new ranking baseline; first Codex CLI series on the 5.2 release, v5.2.2 and Repomix 1.19.0; keys checked, missed paths classified, `list_projects` made optional (#544) |
-| [2026-11-12](2026-11-12.md) | Batch reads that return structure (#545), measured twice with Codex CLI; a lighter catalog (#546) and comment hits with structure members (#547), measured without a model and in one series of three builds; the same build measured twice; all eighteen tasks with Claude Haiku on the 5.2 release, v5.2.2 and Repomix 1.19.0 |
-| [2026-11-14](2026-11-14.md) | The tools and parameters agents use, counted over 965 recorded sessions; the reduced tool set as the default (#550); four sides with Claude Haiku on 12 November: `1f90ac4b`, the 5.2 release, Repomix 1.19.0 and the client's built-in tools; the same code on .NET 10 and .NET 11 |
+| **DevProjex** | Only the DevProjex MCP server, with its default settings |
+| **Repomix** | Only the Repomix 1.19.0 MCP server (`repomix --mcp`) |
+| **Claude Code's own tools** | Only `Read`, `Grep` and `Glob`, with no MCP server |
 
-## How the days connect
+Everything else is the same on every side: the model, the prompt, the limit of 40 turns, and the copy of the repository. Each side gets a neutral name, so the agent does not know which product it is using. Every answer is checked against an answer key that was written from the repository code. A blind judge also compares the answers in pairs, as `Answer A` and `Answer B`.
 
-1. **Measure without a model first** (29 August, 7 September). The token estimate and the ranking
-   protocol were fixed before any agent ran, so later changes to dependency facts had a gate.
-2. **Watch an agent** (8 September). The pilot produced the first defect list; its fix, batched
-   reads, caused the first blocker two days later.
-3. **Blind runs and their blockers** (10 September). A schema keyword hid `get_file`; the redactor
-   broke code. Both were fixed the same day, and the paired run showed DevProjex needed more calls.
-4. **Where the calls go** (11 September). Cost depends on the task profile; whole-file reads are
-   decided right after a result, so changes moved into result text.
-5. **The measuring tools were wrong** (12 September). "Tokens" were characters divided by four and
-   paired sessions were not independent; from 13 September every series uses one server per
-   session and the client's own token counts.
-6. **Levers that remove whole turns** (13 to 15 September). A lighter catalog and the declaration
-   body in search; the body size was set by sessions, not by size statistics.
-7. **Release checks** (29 and 30 September). Each run fixed what the previous one found; the final
-   series gave the published 5.2 numbers. The stand was then lost to a `%TEMP%` cleanup and
-   rebuilt from the session log on 7 October.
-8. **Honest answers in narrowed views** (7 November). #488 and #491, then a check before release
-   that turned agent complaints into #494 to #500, then the fourteen-task baseline.
-9. **More facts and lists do not help** (8 November). Hints were not followed, lists were copied;
-   the keys and the judge were corrected, and the real complaints led to #509 to #513.
-10. **Replace content, test on unseen code** (9 November). The large-file structure kept, the
-    expanded tree dropped, and the gains confirmed on two repositories never used before.
-11. **Fixes from the analysis, measured** (10 November). The tree depth and package manifest
-    fixes removed empty subtrees and found the manifest in every session, without adding reads;
-    the first series run from `tools/AgentBenchmark`.
-12. **A second client** (10 November). The stand gained Codex CLI arms. On the same tasks Codex
-    makes fewer than half of the calls Claude Haiku makes. Its first series placed v5.2.2 ahead
-    of the 5.2 release in named files and far ahead of Repomix in calls and context. Most
-    required paths that an answer missed had been shown by the server.
-13. **A difference measured twice** (12 November). Batch reads that return structure removed
-    repeated requests and most tool errors. The first series also showed fewer named files; ten
-    new sessions per task, judged against thresholds set beforehand, did not.
-14. **The same build measured twice** (12 November). A lighter catalog and member lists were
-    checked on recorded calls first, then in one series of three builds. Two thresholds were
-    crossed by less than the difference between two runs of one build.
-15. **Three sides with Claude** (12 November). All eighteen tasks on the 5.2 release, v5.2.2 and
-    Repomix 1.19.0, with the judge. Haiku asks for one file per call, so the batch changes
-    measured with Codex hardly appear, and most answers ask for the places that use a name.
-16. **Publish what agents use** (12 to 14 November). Over 965 recorded sessions three tools and
-    five filters were hardly ever called, so the reduced tool set became the default and the
-    first request of a session lost 3,505 tokens. Four sides with Claude followed: `1f90ac4b`
-    named the most required files and used the fewest context tokens, 28.8% fewer than
-    Repomix and 9.4% fewer than the 5.2 release, short of the bar of 50% and 25% set for the
-    run. The client's own file tools needed more calls and left two tasks unanswered.
-17. **A runtime measured before a decision** (14 November). The same code on .NET 10 and
-    .NET 11: a little less processor time, no less memory, a larger executable and a slower
-    interface search. The move was not made.
+There are 18 tasks on eight open-source repositories in six languages. All of them are in [Tasks.md](Tasks.md), with links to the task files that hold the keys.
 
-## How the sessions were run
+<!-- generated:repositories -->
+| Repository | Language | Version | Tracked files | Tasks |
+|---|---|---|---:|---|
+| [encode/httpx](https://github.com/encode/httpx) | Python | `0.28.1` | 125 | T1, T2, T3, N1 |
+| [honojs/hono](https://github.com/honojs/hono) | TypeScript | `v4.13.7` | 486 | T4, T5, T6, N2, D1 |
+| [serilog/serilog](https://github.com/serilog/serilog) | C# | `v4.3.0` | 282 | T7, T8 |
+| [gin-gonic/gin](https://github.com/gin-gonic/gin) | Go | `v1.12.0` | 130 | G1 |
+| [google/gson](https://github.com/google/gson) | Java | `gson-parent-2.14.0` | 311 | J1 |
+| [tokio-rs/axum](https://github.com/tokio-rs/axum) | Rust | `axum-v0.8.9` | 490 | R1 |
+| [Textualize/rich](https://github.com/Textualize/rich) | Python | `v14.3.4` | 553 | P1, P2 |
+| [FluentValidation/FluentValidation](https://github.com/FluentValidation/FluentValidation) | C# | `12.2.0` | 296 | C1, C2 |
+<!-- /generated:repositories -->
 
-- **Stand.** [tools/AgentBenchmark](../../tools/AgentBenchmark/README.md) reproduces the November
-  series from a checkout: pinned clones, host builds, runner, key metrics, judge and report.
-- **Client.** Headless Claude Code (`claude -p`) with `--strict-mcp-config` and no built-in file
-  tools, so the agent can only use the MCP server under test. The Codex series of 10 and 12
-  November ran on Codex CLI under the stand's isolation profile, with the same restriction.
-  One side of the run of 12 November is the exception by design: Claude Code with only its
-  `Read`, `Grep` and `Glob` tools and no MCP server.
-- **Model.** Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) for every session and every judge
-  call, with two exceptions: the four-server run of 10 September used a larger Claude model, and
-  the Codex series of 10 and 12 November used `gpt-6-luna` at low reasoning effort, without a
-  judge. Their costs are calculated from published API prices for the recorded tokens.
-- **Anonymity.** Each server is registered under a neutral name (`server_b`, `server_m` and so on).
-  The agent does not know which product it is using. The judge sees the answers as `Answer A`
-  and `Answer B`, with product and tool names removed.
-- **Sources.** September sessions were rebuilt on 7 October from the session log after the stand
-  was emptied; the printed tables survived, the per-session transcripts did not. November stands
-  are kept with their raw session summaries.
-- **Builds.** Each file lists the exact commit of every DevProjex build. A build marked
-  *local merge* was compiled from a temporary merge of the named PR heads onto the named base,
-  because the PRs were not merged yet; that merge commit exists only on the benchmark machine.
+**Context tokens** are all the input tokens that the model processed during a session, including cached input. Each tool call sends the whole conversation to the model again, so this number grows with every call, and the cost of a session grows with it.
 
-## How to read the tables
+## Three sides: DevProjex, Repomix, Claude Code's own tools
 
-- **One column per build.** The column header names the build by version and commit, for example
-  `v5.2.2 029270bd`. Every row compares the same tasks and the same number of sessions.
-- **Context tokens** (November files): every input token the model processed during a session,
-  cached input included. Each tool call resends the whole conversation so far, so this number
-  follows the number of calls more than the size of individual responses.
-- **New input tokens** (September files from 13 September): input tokens without cache reads, as
-  the client reported them. Before 13 September, tokens were estimated as characters returned
-  divided by four (see [2026-09-12](2026-09-12.md)).
-- **Key files.** Each task has a key written against the repository: required files, required
-  tests, files that are acceptable to name, and files known to be unrelated. "59/87" means 59 of
-  87 required file mentions over all sessions of that build.
-- **Invented paths**: paths in an answer that do not exist in the repository. They are counted
-  separately from existing but unrelated files.
-- **Judge tables** have four columns: pairs won by the first build, pairs won by the second, ties,
-  and order-dependent pairs. The judge reads every pair twice with the answers swapped; a pair
-  counts as won only when both readings agree, otherwise it is order-dependent.
-- **Missed paths** (from 10 November): for a required path that an answer did not name, whether
-  the server never showed it, listed it, or showed its content.
-- **Fixed part of a request** (12 November): what the system prompt, the tool catalog and the
-  task cost on every model request. For Claude Code it is read from the first request of a
-  session. Codex CLI reports usage for a whole session, so there it is fitted per tool call,
-  together with the tool output read again by later calls.
-- **Model requests** (from 12 November): the model responses of a session. One response can
-  carry several tool calls, so this number is lower than the number of calls.
-- **Sample size.** Two or three sessions per task and build, unless a file says otherwise. On
-  identical code the judge has split 6 to 1 over 12 pairs, one build on one task has varied by a
-  factor of two in tokens, and ten sessions per task have differed by 18 calls in one task and
-  by 20 of 230 in total. With one session per task, one build measured twice in a day has
-  differed by 60 calls of 434 and by 2.32 of 14.78 million context tokens. A difference smaller
-  than that is not a result.
+Run 2 measured all three sides. The best value in each row is in bold.
 
-## Rules established by these runs
+<!-- generated:run-2 -->
+| 18 sessions per side, run 2 | DevProjex | Repomix | Claude Code's own tools |
+|---|---:|---:|---:|
+| Context tokens | **8,868,513** | 12,456,603 | 10,625,527 |
+| Tool calls | **331** | 374 | 454 |
+| Required files found, of 84 | **78** | 66 | 64 |
+| Required tests found, of 42 | **32** | 28 | 31 |
+| Sessions that ran out of turns | **0** | **0** | 2 |
+| Cost of the 18 sessions | **$2.41** | $3.34 | $2.67 |
+| Total session time | **1,057 s** | 1,231 s | 1,149 s |
+| Tool output, characters | 1,154,039 | 1,751,250 | **1,105,865** |
+| Tool errors | 2 | **0** | 5 |
+| Unrelated files in the answers | 11 | **10** | 11 |
+| Paths in the answers that do not exist | 5 | **1** | 5 |
+<!-- /generated:run-2 -->
 
-1. **Put the fact into the response the agent already reads.** A ready batched `get_file` call was
-   offered 54 times and used 0 times; `symbols=true` appears in 11 of 263 searches. Facts placed in
-   a response are used: the `Tests for this file:` line led to a read of a listed test 10 times
-   in 33, and the `Imports:` line was followed 10 times in one task.
-2. **Every list in a response becomes a to-do list.** Affected-file sections, dependent lists and
-   expanded folder listings were copied into answers or read file by file (2026-11-08,
-   2026-11-09). Add a list only if every entry is something the agent should act on.
-3. **Calls cost more than characters.** One call resends 28 to 34 thousand tokens of accumulated
-   context on average. A change that shortens responses but adds calls loses.
-4. **Compare against the exact base commit and count the mechanism.** Count how often the change
-   actually fired (maps shown, hints followed, tree calls in a row), so that a total that moved
-   for other reasons is not credited to the change.
-5. **Check the measuring tools first.** Keys, judge rules and scoring scripts were wrong several
-   times (2026-09-29, 2026-11-08). Every surprising result in this log was checked against the
-   code before a decision was taken.
-6. **Repeat a surprising difference before acting on it.** On 2026-11-12 one build named 139 of
-   150 required files against 147 over five sessions per task. Ten new sessions per task, with
-   thresholds fixed before the run, gave 121 of 130 against 119. Decide on the new sessions
-   only; numbers pooled with the first run repeat the difference that prompted the second.
-7. **Measure the same build twice before choosing a threshold.** On 2026-11-12 two series of ten
-   sessions per task on one build differed by 18 calls in one task and by 20 in total. A
-   threshold of 10 calls per task was crossed by spread alone.
-8. **Measure a change with the client it is for.** Codex CLI sends several files in one
-   `get_file` call and makes about six calls per session; Claude Haiku asks for one file per call
-   and makes about seventeen. A catalog 5,259 characters shorter gave about 400 tokens per call
-   with Codex; with Claude the first request of a session was 3,766 tokens larger for a tool
-   list 8,701 characters longer.
-9. **A saving per request is not a saving per run.** On 2026-11-12 the default catalog made
-   every request 3,505 tokens lighter, and its 18 sessions made 328 requests where those of `059f95af` had
-   made 296; the total did not fall. Read the request and the run separately.
-10. **Set a percentage bar against a measured spread.** The same two builds, run twice in one
-    day with one session per task, moved by 5.0% and by 15.7% in context tokens. A bar closer
-    than that cannot be read from one session per task.
+- **Against Repomix:** 28.8% fewer context tokens, 43 fewer tool calls, and 12 more required files found.
+- **Against Claude Code's own tools:** 16.5% fewer context tokens, 123 fewer tool calls, and 14 more required files found.
+- **Two sessions with Claude Code's own tools gave no answer.** In tasks T3 and C1 the agent reached the limit of 40 turns while it was still searching.
+
+## Two runs against Repomix
+
+Run 1 was done earlier on the same day, on DevProjex `059f95af`. Run 2 used `1f90ac4b`: the same server with a shorter default tool list. Repomix 1.19.0, the model, the tasks and the prompt were the same in both runs.
+
+<!-- generated:run-1 -->
+| 18 sessions per side, run 1 | DevProjex | Repomix |
+|---|---:|---:|
+| Context tokens | **8,729,849** | 14,780,675 |
+| Tool calls | **311** | 434 |
+| Required files found, of 84 | **72** | 67 |
+| Required tests found, of 42 | **33** | 25 |
+| Sessions that ran out of turns | 0 | 0 |
+| Cost of the 18 sessions | **$2.37** | $3.62 |
+| Total session time | **957 s** | 1,299 s |
+| Tool output, characters | **1,158,634** | 1,721,435 |
+| Tool errors | 1 | **0** |
+| Unrelated files in the answers | **11** | 14 |
+| Paths in the answers that do not exist | 4 | **1** |
+<!-- /generated:run-1 -->
+
+Each run has one session per task and side, and two runs of the same tool give different numbers. Nothing changed in Repomix between the runs, but its 18 sessions used 14.8M context tokens in run 1 and 12.5M in run 2. That is why this page shows both runs. With DevProjex the agent used 40.9% fewer tokens than with Repomix in one run and 28.8% fewer in the other.
+
+### Task by task
+
+Each task has two bars: the context tokens with DevProjex and with Repomix. The chart adds the two runs together, so every bar is two sessions. The tasks are sorted by the saving, with the largest saving at the top.
+
+<!-- generated:chart-per-task -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/per-task-dark.svg">
+  <img src="charts/per-task-light.svg" width="880" alt="Context tokens of each of the 18 tasks with DevProjex and with Repomix, two runs added together. The agent used fewer tokens with DevProjex in 17 of 18 tasks: from 79% fewer in P1 to 2% more in T4.">
+</picture>
+<!-- /generated:chart-per-task -->
+
+With DevProjex the agent used fewer tokens in 17 of the 18 tasks, and in 32 of the 36 single sessions. The numbers of every session are in the two tables below.
+
+<details>
+<summary>Run 1, task by task</summary>
+
+<!-- generated:per-task-run-1 -->
+| Task | Type | DevProjex | Repomix | Required files found, in the same order |
+|---|---|---:|---:|---:|
+| T1 httpx | Cause of a bug | 0.34M, 15 calls | 0.27M, 17 calls | 1 / 1 of 1 |
+| T2 httpx | Everything a change touches | 0.55M, 22 calls | 0.57M, 25 calls | 7 / 4 of 7 |
+| T3 httpx | Where to add a feature | 0.83M, 27 calls | 1.01M, 22 calls | 2 / 3 of 4 |
+| T4 hono | Cause of a bug | 0.71M, 19 calls | 0.90M, 19 calls | 3 / 2 of 3 |
+| T5 hono | Everything a change touches | 1.18M, 33 calls | 1.27M, 33 calls | 2 / 2 of 3 |
+| T6 hono | Where to add a feature | 0.21M, 9 calls | 0.55M, 21 calls | 2 / 2 of 2 |
+| T7 serilog | Cause of a bug | 0.52M, 17 calls | 0.60M, 17 calls | 4 / 4 of 4 |
+| T8 serilog | Everything a change touches | 0.79M, 23 calls | 1.03M, 24 calls | 10 / 10 of 10 |
+| G1 gin | Cause of a bug | 0.32M, 15 calls | 0.50M, 20 calls | 3 / 2 of 3 |
+| J1 gson | Everything a change touches | 0.76M, 22 calls | 0.92M, 27 calls | 4 / 4 of 5 |
+| R1 axum | Everything a change touches | 0.36M, 13 calls | 0.57M, 17 calls | 4 / 3 of 4 |
+| N1 httpx | Review of a change | 0.20M, 11 calls | 0.91M, 27 calls | 3 / 3 of 3 |
+| N2 hono | Dependencies of one folder | 0.17M, 16 calls | 0.99M, 30 calls | 9 / 7 of 9 |
+| D1 hono | Review of a change | 0.23M, 11 calls | 0.82M, 22 calls | 2 / 5 of 8 |
+| P1 rich | Everything a change touches | 0.21M, 9 calls | 1.08M, 34 calls | 3 / 3 of 4 |
+| P2 rich | Where to add a feature | 0.42M, 16 calls | 0.83M, 25 calls | 2 / 2 of 2 |
+| C1 fluentvalidation | Everything a change touches | 0.47M, 15 calls | 1.21M, 33 calls | 8 / 8 of 9 |
+| C2 fluentvalidation | Where to add a feature | 0.44M, 18 calls | 0.75M, 21 calls | 3 / 2 of 3 |
+<!-- /generated:per-task-run-1 -->
+
+</details>
+
+<details>
+<summary>Run 2, task by task</summary>
+
+<!-- generated:per-task-run-2 -->
+| Task | Type | DevProjex | Repomix | Claude Code's own tools | Required files found, in the same order |
+|---|---|---:|---:|---:|---:|
+| T1 httpx | Cause of a bug | 0.17M, 10 calls | 0.45M, 19 calls | 0.40M, 13 calls | 1 / 1 / 1 of 1 |
+| T2 httpx | Everything a change touches | 0.50M, 18 calls | 0.76M, 29 calls | 0.46M, 21 calls | 7 / 5 / 7 of 7 |
+| T3 httpx | Where to add a feature | 0.80M, 29 calls | 0.93M, 26 calls | 1.03M, 42 calls | 2 / 3 / 0 of 4 |
+| T4 hono | Cause of a bug | 1.33M, 32 calls | 1.10M, 18 calls | 0.66M, 25 calls | 3 / 2 / 3 of 3 |
+| T5 hono | Everything a change touches | 0.49M, 21 calls | 1.00M, 32 calls | 0.83M, 23 calls | 1 / 3 / 3 of 3 |
+| T6 hono | Where to add a feature | 0.27M, 16 calls | 0.53M, 22 calls | 0.26M, 17 calls | 2 / 1 / 2 of 2 |
+| T7 serilog | Cause of a bug | 0.41M, 16 calls | 0.47M, 15 calls | 0.33M, 16 calls | 4 / 3 / 4 of 4 |
+| T8 serilog | Everything a change touches | 0.56M, 19 calls | 0.64M, 17 calls | 0.81M, 30 calls | 10 / 10 / 10 of 10 |
+| G1 gin | Cause of a bug | 0.46M, 17 calls | 0.39M, 11 calls | 0.78M, 18 calls | 3 / 2 / 2 of 3 |
+| J1 gson | Everything a change touches | 0.71M, 21 calls | 0.94M, 26 calls | 0.37M, 16 calls | 4 / 5 / 4 of 5 |
+| R1 axum | Everything a change touches | 0.45M, 14 calls | 0.96M, 21 calls | 0.71M, 24 calls | 4 / 3 / 4 of 4 |
+| N1 httpx | Review of a change | 0.28M, 15 calls | 0.56M, 21 calls | 0.52M, 38 calls | 3 / 3 / 2 of 3 |
+| N2 hono | Dependencies of one folder | 0.34M, 16 calls | 0.19M, 7 calls | 0.56M, 33 calls | 9 / 7 / 7 of 9 |
+| D1 hono | Review of a change | 0.25M, 15 calls | 0.46M, 13 calls | 0.61M, 25 calls | 8 / 4 / 6 of 8 |
+| P1 rich | Everything a change touches | 0.12M, 12 calls | 0.46M, 25 calls | 0.33M, 26 calls | 3 / 4 / 4 of 4 |
+| P2 rich | Where to add a feature | 0.44M, 18 calls | 0.55M, 17 calls | 0.41M, 21 calls | 2 / 1 / 2 of 2 |
+| C1 fluentvalidation | Everything a change touches | 0.96M, 28 calls | 1.12M, 32 calls | 1.00M, 40 calls | 9 / 6 / 0 of 9 |
+| C2 fluentvalidation | Where to add a feature | 0.32M, 14 calls | 0.93M, 23 calls | 0.56M, 26 calls | 3 / 3 / 3 of 3 |
+<!-- /generated:per-task-run-2 -->
+
+</details>
+
+## Results by task type
+
+The 18 tasks belong to five types. The first table adds the two runs together, so every task has two sessions per side.
+
+**Against Repomix, both runs:**
+
+<!-- generated:task-types-repomix -->
+| Task type | Tasks | DevProjex, tokens | Repomix, tokens | Difference | DevProjex, files found | Repomix, files found |
+|---|---|---:|---:|---:|---:|---:|
+| Everything a change touches | T2, T5, T8, J1, R1, P1, C1 | 8.13M | 12.54M | −35% | 76 of 84 | 70 of 84 |
+| Where to add a feature | T3, T6, P2, C2 | 3.73M | 6.09M | −39% | 18 of 22 | 17 of 22 |
+| Review of a change | N1, D1 | 0.96M | 2.75M | −65% | 16 of 22 | 15 of 22 |
+| Cause of a bug | T1, T4, T7, G1 | 4.26M | 4.68M | −9% | 22 of 22 | 17 of 22 |
+| Dependencies of one folder | N2 | 0.51M | 1.18M | −57% | 18 of 18 | 14 of 18 |
+<!-- /generated:task-types-repomix -->
+
+**Against Claude Code's own tools, run 2:**
+
+<!-- generated:task-types-builtin -->
+| Task type | Tasks | DevProjex, tokens | Claude Code's own tools, tokens | Difference | DevProjex, files found | Claude Code's own tools, files found |
+|---|---|---:|---:|---:|---:|---:|
+| Everything a change touches | T2, T5, T8, J1, R1, P1, C1 | 3.80M | 4.50M | −16% | 38 of 42 | 32 of 42 |
+| Where to add a feature | T3, T6, P2, C2 | 1.83M | 2.26M | −19% | 9 of 11 | 7 of 11 |
+| Review of a change | N1, D1 | 0.53M | 1.13M | −53% | 11 of 11 | 8 of 11 |
+| Cause of a bug | T1, T4, T7, G1 | 2.37M | 2.17M | +9% | 11 of 11 | 10 of 11 |
+| Dependencies of one folder | N2 | 0.34M | 0.56M | −39% | 9 of 9 | 7 of 9 |
+<!-- /generated:task-types-builtin -->
+
+- **The biggest saving is on reviews of a change:** 65% fewer tokens than Repomix and 53% fewer than Claude Code's own tools. DevProjex shows the agent the diff itself. With only `Read`, `Grep` and `Glob` the agent cannot see what changed. In the commit review task (D1) it had to work out the changed files from the current code, and it found 6 of the 8 required files. With DevProjex it found all 8.
+- **Everything a change touches, and where to add a feature:** 35% and 39% fewer tokens than Repomix, 16% and 19% fewer than Claude Code's own tools, and more required files found in every comparison.
+- **The cause of a bug is the closest type.** With DevProjex the agent found all 22 required files in the two runs. It used 9% fewer tokens than with Repomix over two runs, and 9% more than with Claude Code's own tools in one run.
+- **A type with one or two tasks is a small sample.** The last type has a single task, and its two sessions against Repomix gave opposite results.
+
+## Quality of the answers
+
+**Checked against the key.** In run 2 the agent with DevProjex found 78 of the 84 required files and 32 of the 42 required tests. With Repomix it found 66 and 28, and with Claude Code's own tools 64 and 31. In run 1 it found 72 of the 84 files with DevProjex and 67 with Repomix.
+
+**The blind judge.** The judge reads the task, the key and two answers. Every product name and tool name is removed from the answers. The judge reads each pair twice, with the answers in both orders, and a result counts only when both readings agree.
+
+<!-- generated:judge -->
+| Blind judge, 18 pairs of answers | Prefers DevProjex | Prefers the other side | Tie | Changes with the order |
+|---|---:|---:|---:|---:|
+| Against Repomix, run 1 | 11 | 1 | 0 | 6 |
+| Against Repomix, run 2 | 15 | 2 | 0 | 1 |
+| Against Claude Code's own tools, run 2 | 12 | 4 | 0 | 2 |
+<!-- /generated:judge -->
+
+Two of the twelve wins against Claude Code's own tools are the two sessions that gave no answer.
+
+<details>
+<summary>All five criteria of the judge</summary>
+
+The judge chooses the better answer on five points:
+
+- **Correctness:** fewer wrong claims.
+- **Completeness:** more of the required files, tests and facts.
+- **Trust:** the answer a developer could act on without checking it again.
+- **Actionability:** the answer a developer could act on faster.
+- **Preference:** the answer the judge would choose overall.
+
+<!-- generated:judge-criteria -->
+| Criterion | Pair | DevProjex | Other side | Tie | Changes with the order |
+|---|---|---:|---:|---:|---:|
+| Correctness | Against Repomix, run 1 | 10 | 1 | 0 | 7 |
+| Correctness | Against Repomix, run 2 | 13 | 2 | 0 | 3 |
+| Correctness | Against Claude Code's own tools, run 2 | 8 | 2 | 1 | 7 |
+| Completeness | Against Repomix, run 1 | 10 | 2 | 1 | 5 |
+| Completeness | Against Repomix, run 2 | 11 | 2 | 2 | 3 |
+| Completeness | Against Claude Code's own tools, run 2 | 10 | 2 | 4 | 2 |
+| Trust | Against Repomix, run 1 | 11 | 1 | 0 | 6 |
+| Trust | Against Repomix, run 2 | 14 | 2 | 0 | 2 |
+| Trust | Against Claude Code's own tools, run 2 | 10 | 3 | 1 | 4 |
+| Actionability | Against Repomix, run 1 | 12 | 1 | 0 | 5 |
+| Actionability | Against Repomix, run 2 | 16 | 1 | 0 | 1 |
+| Actionability | Against Claude Code's own tools, run 2 | 8 | 6 | 0 | 4 |
+| Preference | Against Repomix, run 1 | 11 | 1 | 0 | 6 |
+| Preference | Against Repomix, run 2 | 15 | 2 | 0 | 1 |
+| Preference | Against Claude Code's own tools, run 2 | 12 | 4 | 0 | 2 |
+<!-- /generated:judge-criteria -->
+
+</details>
+
+## Where the tokens go
+
+- **Calls cost more than characters.** Every tool call sends the whole conversation again, so a session with fewer calls is cheaper, even when each response is larger. In run 2 the 18 sessions made 331 calls with DevProjex, 374 with Repomix and 454 with Claude Code's own tools.
+- **Repomix packs the repository once, and then the agent searches the pack.** In run 1 its 18 sessions made 18 `pack_codebase`, 205 `grep_repomix_output` and 211 `read_repomix_output` calls. With DevProjex the agent reads the files and line ranges it needs directly from the repository.
+- **The saving does not come from the fixed part of a request.** The first request of a session holds the system prompt, the tool list and the task. It was about 11.3 thousand tokens with DevProjex, 11.0 thousand with Repomix and 9.8 thousand with Claude Code's own tools. The difference is in the tool output that later requests carry again: 5.16M tokens with DevProjex, 8.50M with Repomix and 6.50M with Claude Code's own tools.
+- **Code compression was off.** The server ran with its default settings and no session chose a profile, so the agent read the source code as it is in the repository, with secrets masked.
+
+## What these runs cover
+
+- **Repositories:** libraries and frameworks with 125 to 553 tracked files.
+- **Model and client:** Claude Haiku 4.5 in headless Claude Code. A series with Codex CLI on the same 18 tasks is in the log entry of [10 November](engineering-log/2026-11-10.md): 7.26M context tokens with DevProjex against 11.71M with Repomix, and 223 of 255 required files found against 155.
+- **Sessions:** one per task and side in each run. That is 126 sessions and 90 judged pairs in total. The two runs cost $19.71 for the sessions and $7.15 for the judge.
+- **Tasks:** questions about code. The runs did not measure whether the agent then makes a correct edit.
+- **Builds:** `059f95af` and `1f90ac4b` are commits of the branch that was released as 5.2.5 on 19 November 2026.
+
+### Against DevProjex 5.2
+
+Both runs also measured the previous release, 5.2, on the same tasks.
+
+<!-- generated:previous-release -->
+| Run | DevProjex, tokens | DevProjex 5.2, tokens | Difference | DevProjex, files found of 84 | DevProjex 5.2, files found of 84 |
+|---|---:|---:|---:|---:|---:|
+| 1 | 8,729,849 | 10,305,412 | 15.3% fewer | 72 | 69 |
+| 2 | 8,868,513 | 9,793,490 | 9.4% fewer | 78 | 76 |
+<!-- /generated:previous-release -->
+
+## Run it yourself
+
+The benchmark scripts are in [tools/AgentBenchmark](../../tools/AgentBenchmark/README.md): the tasks, the keys, the prompt, the runner, the scoring script and the judge. You need Node.js, Python, git, the .NET SDK and the `claude` CLI, signed in.
+
+```
+cd tools/AgentBenchmark
+python prepare_corpora.py --tasks-file tasks/fourteen.json --tasks-file tasks/rich-fluentvalidation.json
+python build_hosts.py --host current=<commit> --repomix 1.19.0
+node run.mjs --tasks-file tasks/fourteen.json --arms-file my-arms.json --repeats 1
+node run.mjs --tasks-file tasks/rich-fluentvalidation.json --arms-file my-arms.json --repeats 1
+python keyscore.py --tasks-file tasks/fourteen.json --by-task
+python judge.py --tasks-file tasks/fourteen.json --ours server_a --theirs server_b --name a-vs-b --answers-only
+```
+
+`my-arms.json` lists the three sides:
+
+```json
+{
+ "server_a": { "product": "DevProjex", "host": "current" },
+ "server_b": { "product": "Repomix 1.19.0", "repomix": "1.19.0" },
+ "server_c": { "product": "Claude Code built-in tools", "builtin": ["Read", "Grep", "Glob"] }
+}
+```
+
+The repositories are cloned at fixed version tags, so the agent sees the same files on any machine. One session costs about $0.10 to $0.30 with Claude Haiku 4.5.
+
+## Data
+
+| File | Contents |
+|---|---|
+| [data/sessions.csv](data/sessions.csv) | One row per session: run, task, side, calls, context tokens, cost, time, and the required files and tests found |
+| [data/judge.csv](data/judge.csv) | One row per judged pair: the result for each of the five criteria |
+| [data/runs.json](data/runs.json) | The sides of each run: commits, versions, model and client |
+
+Every table and chart on this page is generated from these files by `tools/AgentBenchmark/publish.py`. The columns are described in [Methodology.md](Methodology.md#data-files).
+
+## Other measurements
+
+- **[Engineering log](engineering-log/README.md).** Every benchmark day since August 2026: what was tried, what was kept, what was rolled back, and why.
+- **[Benchmark history](../Benchmark-History.md).** The September 2026 series on DevProjex 5.2, with the words of the agents and the judge, and the test with seven planted credentials.
+- **[Scan and pipeline timings](../Benchmarks.md).** The time and memory of a scan, measured without a model.
+- **[Ranking](../Ranking.md).** How the ranking of related files is tested, and every result of that test.

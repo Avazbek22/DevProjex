@@ -1,0 +1,40 @@
+{
+ "runs": [
+  {
+   "id": "run-1",
+   "date": "2026-11-12",
+   "client": "Claude Code, headless",
+   "model": "claude-haiku-4-5-20251001",
+   "turnLimit": 40,
+   "taskFiles": ["fourteen.json", "rich-fluentvalidation.json"],
+   "sides": [
+    { "id": "devprojex", "arm": "server_ta", "label": "DevProjex", "commit": "059f95af" },
+    { "id": "devprojex-5.2", "arm": "server_tb", "label": "DevProjex 5.2", "commit": "52937f73" },
+    { "id": "repomix", "arm": "server_tc", "label": "Repomix", "repomix": "1.19.0" }
+   ],
+   "judge": [
+    { "file": "main1112-new-vs-repomix", "first": "devprojex", "second": "repomix" },
+    { "file": "main1112-new-vs-prod", "first": "devprojex", "second": "devprojex-5.2" }
+   ]
+  },
+  {
+   "id": "run-2",
+   "date": "2026-11-12",
+   "client": "Claude Code 2.1.322, headless",
+   "model": "claude-haiku-4-5-20251001",
+   "turnLimit": 40,
+   "taskFiles": ["fourteen.json", "rich-fluentvalidation.json"],
+   "sides": [
+    { "id": "devprojex", "arm": "server_ua", "label": "DevProjex", "commit": "1f90ac4b" },
+    { "id": "devprojex-5.2", "arm": "server_ub", "label": "DevProjex 5.2", "commit": "52937f73" },
+    { "id": "repomix", "arm": "server_uc", "label": "Repomix", "repomix": "1.19.0" },
+    { "id": "builtin", "arm": "server_ud", "label": "Claude Code's own tools", "builtin": ["Read", "Grep", "Glob"] }
+   ],
+   "judge": [
+    { "file": "four1112-cur-vs-repomix", "first": "devprojex", "second": "repomix" },
+    { "file": "four1112-cur-vs-builtin", "first": "devprojex", "second": "builtin" },
+    { "file": "four1112-cur-vs-prod", "first": "devprojex", "second": "devprojex-5.2" }
+   ]
+  }
+ ]
+}

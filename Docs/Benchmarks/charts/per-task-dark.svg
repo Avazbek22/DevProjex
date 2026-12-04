@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 558" width="880" height="558" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13">
+<title>Context tokens per task with DevProjex and with Repomix</title>
+<desc>Context tokens of each of the 18 tasks with DevProjex and with Repomix, two runs added together. The agent used fewer tokens with DevProjex in 17 of 18 tasks: from 79% fewer in P1 to 2% more in T4.</desc>
+<path d="M170 9h10a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-10z" fill="#4493f8"/>
+<text x="190" y="17.5" fill="#f0f6fc" text-anchor="start">DevProjex</text>
+<path d="M272 9h10a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-10z" fill="#6e7681"/>
+<text x="292" y="17.5" fill="#f0f6fc" text-anchor="start">Repomix</text>
+<text x="880" y="17.5" fill="#9198a1" text-anchor="end" font-size="12">tokens with DevProjex</text>
+<path d="M170 36V512" stroke="#3d444d"/>
+<text x="170" y="528" fill="#9198a1" text-anchor="middle" font-size="12">0</text>
+<path d="M291.2 36V512" stroke="#21262d"/>
+<text x="291.2" y="528" fill="#9198a1" text-anchor="middle" font-size="12">0.5M</text>
+<path d="M412.4 36V512" stroke="#21262d"/>
+<text x="412.4" y="528" fill="#9198a1" text-anchor="middle" font-size="12">1.0M</text>
+<path d="M533.6 36V512" stroke="#21262d"/>
+<text x="533.6" y="528" fill="#9198a1" text-anchor="middle" font-size="12">1.5M</text>
+<path d="M654.8 36V512" stroke="#21262d"/>
+<text x="654.8" y="528" fill="#9198a1" text-anchor="middle" font-size="12">2.0M</text>
+<path d="M776 36V512" stroke="#21262d"/>
+<text x="776" y="528" fill="#9198a1" text-anchor="middle" font-size="12">2.5M</text>
+<text x="473" y="548" fill="#9198a1" text-anchor="middle" font-size="12">context tokens of one task, two runs added together</text>
+<text x="0" y="57.5" fill="#f0f6fc">P1<tspan fill="#9198a1" dx="6">rich</tspan></text>
+<path d="M170 44h75.9a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-75.9z" fill="#4493f8"/>
+<path d="M170 54h369.9a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-369.9z" fill="#6e7681"/>
+<text x="880" y="57.5" fill="#f0f6fc" text-anchor="end">79% fewer</text>
+<text x="0" y="83.5" fill="#f0f6fc">N1<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<path d="M170 70h113.2a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-113.2z" fill="#4493f8"/>
+<path d="M170 80h352a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-352z" fill="#6e7681"/>
+<text x="880" y="83.5" fill="#f0f6fc" text-anchor="end">67% fewer</text>
+<text x="0" y="109.5" fill="#f0f6fc">D1<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<path d="M170 96h111.4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-111.4z" fill="#4493f8"/>
+<path d="M170 106h305.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-305.5z" fill="#6e7681"/>
+<text x="880" y="109.5" fill="#f0f6fc" text-anchor="end">63% fewer</text>
+<text x="0" y="135.5" fill="#f0f6fc">N2<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<path d="M170 122h120.4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-120.4z" fill="#4493f8"/>
+<path d="M170 132h282.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-282.5z" fill="#6e7681"/>
+<text x="880" y="135.5" fill="#f0f6fc" text-anchor="end">57% fewer</text>
+<text x="0" y="161.5" fill="#f0f6fc">T6<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<path d="M170 148h112a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-112z" fill="#4493f8"/>
+<path d="M170 158h258.4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-258.4z" fill="#6e7681"/>
+<text x="880" y="161.5" fill="#f0f6fc" text-anchor="end">56% fewer</text>
+<text x="0" y="187.5" fill="#f0f6fc">C2<tspan fill="#9198a1" dx="6">fluentvalidation</tspan></text>
+<path d="M170 174h179.6a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-179.6z" fill="#4493f8"/>
+<path d="M170 184h403.9a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-403.9z" fill="#6e7681"/>
+<text x="880" y="187.5" fill="#f0f6fc" text-anchor="end">55% fewer</text>
+<text x="0" y="213.5" fill="#f0f6fc">R1<tspan fill="#9198a1" dx="6">axum</tspan></text>
+<path d="M170 200h193.7a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-193.7z" fill="#4493f8"/>
+<path d="M170 210h366.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-366.5z" fill="#6e7681"/>
+<text x="880" y="213.5" fill="#f0f6fc" text-anchor="end">47% fewer</text>
+<text x="0" y="239.5" fill="#f0f6fc">C1<tspan fill="#9198a1" dx="6">fluentvalidation</tspan></text>
+<path d="M170 226h341.7a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-341.7z" fill="#4493f8"/>
+<path d="M170 236h561.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-561.5z" fill="#6e7681"/>
+<text x="880" y="239.5" fill="#f0f6fc" text-anchor="end">39% fewer</text>
+<text x="0" y="265.5" fill="#f0f6fc">P2<tspan fill="#9198a1" dx="6">rich</tspan></text>
+<path d="M170 252h205.8a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-205.8z" fill="#4493f8"/>
+<path d="M170 262h332.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-332.5z" fill="#6e7681"/>
+<text x="880" y="265.5" fill="#f0f6fc" text-anchor="end">38% fewer</text>
+<text x="0" y="291.5" fill="#f0f6fc">T1<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<path d="M170 278h120.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-120.5z" fill="#4493f8"/>
+<path d="M170 288h171.8a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-171.8z" fill="#6e7681"/>
+<text x="880" y="291.5" fill="#f0f6fc" text-anchor="end">29% fewer</text>
+<text x="0" y="317.5" fill="#f0f6fc">T5<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<path d="M170 304h402.6a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-402.6z" fill="#4493f8"/>
+<path d="M170 314h545.8a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-545.8z" fill="#6e7681"/>
+<text x="880" y="317.5" fill="#f0f6fc" text-anchor="end">26% fewer</text>
+<text x="0" y="343.5" fill="#f0f6fc">T2<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<path d="M170 330h251.1a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-251.1z" fill="#4493f8"/>
+<path d="M170 340h320.4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-320.4z" fill="#6e7681"/>
+<text x="880" y="343.5" fill="#f0f6fc" text-anchor="end">21% fewer</text>
+<text x="0" y="369.5" fill="#f0f6fc">J1<tspan fill="#9198a1" dx="6">gson</tspan></text>
+<path d="M170 356h352.4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-352.4z" fill="#4493f8"/>
+<path d="M170 366h448.4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-448.4z" fill="#6e7681"/>
+<text x="880" y="369.5" fill="#f0f6fc" text-anchor="end">21% fewer</text>
+<text x="0" y="395.5" fill="#f0f6fc">T8<tspan fill="#9198a1" dx="6">serilog</tspan></text>
+<path d="M170 382h325.2a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-325.2z" fill="#4493f8"/>
+<path d="M170 392h399.1a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-399.1z" fill="#6e7681"/>
+<text x="880" y="395.5" fill="#f0f6fc" text-anchor="end">18% fewer</text>
+<text x="0" y="421.5" fill="#f0f6fc">T3<tspan fill="#9198a1" dx="6">httpx</tspan></text>
+<path d="M170 408h391.3a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-391.3z" fill="#4493f8"/>
+<path d="M170 418h465.7a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-465.7z" fill="#6e7681"/>
+<text x="880" y="421.5" fill="#f0f6fc" text-anchor="end">16% fewer</text>
+<text x="0" y="447.5" fill="#f0f6fc">T7<tspan fill="#9198a1" dx="6">serilog</tspan></text>
+<path d="M170 434h219.9a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-219.9z" fill="#4493f8"/>
+<path d="M170 444h254a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-254z" fill="#6e7681"/>
+<text x="880" y="447.5" fill="#f0f6fc" text-anchor="end">13% fewer</text>
+<text x="0" y="473.5" fill="#f0f6fc">G1<tspan fill="#9198a1" dx="6">gin</tspan></text>
+<path d="M170 460h186.7a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-186.7z" fill="#4493f8"/>
+<path d="M170 470h213.7a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-213.7z" fill="#6e7681"/>
+<text x="880" y="473.5" fill="#f0f6fc" text-anchor="end">12% fewer</text>
+<text x="0" y="499.5" fill="#f0f6fc">T4<tspan fill="#9198a1" dx="6">hono</tspan></text>
+<path d="M170 486h490.5a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-490.5z" fill="#4493f8"/>
+<path d="M170 496h478.7a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-478.7z" fill="#6e7681"/>
+<text x="880" y="499.5" fill="#f0f6fc" text-anchor="end">2% more</text>
+</svg>
