@@ -34,6 +34,7 @@ The import page fails often, and the failures are on the portal side. What has b
 - **The folder upload is unreliable.** The folder picker can stop working in the middle of a session and stays broken until the browser is fully restarted. Another browser or a private window without extensions sometimes helps.
 - **A partial CSV can clear fields.** An import that contained only the `SearchTerm` rows emptied all `Feature` rows. Always import complete groups; `ImportTextOnly.csv` carries every text row for that reason.
 - **A locale can be skipped silently.** After one import the search terms of `tg-cyrl-tj` stayed unchanged although the values were within the limits. Check the result after every import and fix such a field by hand in the portal.
+- **An import can fail with an empty error list.** On 4 December 2026 an import of `ImportTextOnly.csv` ended with "errors in your file" and no row, field, or code. The search terms of `ru-ru`, `de-de`, and `tg-cyrl-tj` were over the word budget as the portal counts it (see Limits), and the portal refused the same sets when they were typed by hand.
 
 After any import, download a fresh export from Partner Center and compare it with the CSV before pressing "Submit for certification".
 
@@ -56,3 +57,10 @@ After any import, download a fresh export from Partner Center and compare it wit
 | Screenshot caption | 200 characters |
 
 URLs and HTML are not allowed in the description.
+
+## Search terms
+
+- **A hyphen splits a word.** The portal counts `MCP-Server` as two words. `Scripts/validate-store-listing.ps1` splits on spaces only, so a set that passes the script at 21 words can still be refused. Count hyphenated words twice by hand.
+- **No Repomix in search terms.** Certification rejected Submission 13 on 4 December 2026 under policy 10.1.3 (Search Terms) and named two keywords in all languages: `repomix` and `repomix alternative`. The description, short description, features, and release notes of the same submission also say "Repomix alternative" and were not rejected.
+- **What has passed.** `ChatGPT code` and `Claude context` were search terms from March to December 2026 and every submission with them was certified. `Claude Code MCP server` and `gitingest alternative` were in the rejected submission and the report did not name them.
+- **They do not affect Store search.** On 4 December 2026 the Store search returned DevProjex first for `devprojex` and not in the first 20 results for any of the seven search terms that had been live since September.
