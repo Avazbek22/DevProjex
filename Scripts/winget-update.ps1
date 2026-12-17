@@ -293,6 +293,14 @@ function Update-ListingInManifests(
         foreach ($descLine in (ConvertTo-YamlLiteralBlock -fieldName "Description" -value (Get-ListingDescriptionText $locale))) {
             [void]$localeLines.Add($descLine)
         }
+        # Search also matches tags of non-default locales, so each language carries its own.
+        $localeTags = @($locale.tags | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        if ($localeTags.Count -gt 0) {
+            [void]$localeLines.Add("Tags:")
+            foreach ($tag in $localeTags) {
+                [void]$localeLines.Add("- $tag")
+            }
+        }
         if ($includeReleaseNotes) {
             [void]$localeLines.Add("ReleaseNotes: " + (ConvertTo-YamlSingleQuoted $locale.releaseNotes))
         }
